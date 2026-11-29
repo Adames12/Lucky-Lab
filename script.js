@@ -689,7 +689,7 @@ function finishGame(results, bet, secretOutcome = false) { // Vyhodnotí výhru,
     state.credits += jackpotBonus; // Přičte případný bonus za jackpotový milník.
     state.wins += 1; // Zapíše výherní kombinaci do počtu výher.
     const totalPayout = payout.amount + jackpotBonus; // Spočítá celkovou odměnu včetně bonusu.
-    horrorRisk = secretOutcome ? { kind: "none", loss: 0 } : resolveHorrorRisk(); // Tajné kódy ukážou přesný výsledek, ostatní hororová kola dál losují riziko.
+    horrorRisk = secretOutcome ? { kind: "none", loss: 0 } : resolveHorrorRisk(); // Tajné kódy ukážou přesný výsledek, ostatní kola losují pouze případnou smrt.
     const net = totalPayout - bet - horrorRisk.loss; // Vypočítá čistý dopad tahu po sázce a případném hororovém postihu.
     const historyKind = horrorRisk.kind === "death" ? "horror-death" : horrorRisk.kind === "curse" ? "horror-curse" : payout.kind; // Zvolí odpovídající historii pro běžnou výhru, kletbu nebo smrt.
     const historyTitle = horrorRisk.kind === "death" ? "SMRT PO VÝHŘE: " + payout.title : horrorRisk.kind === "curse" ? "KLETBA PO VÝHŘE: " + payout.title : payout.title; // Přidá do historie jasný popis hororového zásahu.
@@ -741,7 +741,7 @@ function finishGame(results, bet, secretOutcome = false) { // Vyhodnotí výhru,
       state.credits = Math.floor(creditsBeforeCurse * (1 - payout.penalty)); // Ponechá hráči polovinu nebo tři čtvrtiny kreditů.
       horrorRisk = { kind: "curse", loss: creditsBeforeCurse - state.credits }; // Uloží přesnou částku odebranou kletbou.
     } else { // U běžné prohry se stále losuje náhodná kletba nebo smrt.
-      horrorRisk = secretOutcome ? { kind: "none", loss: 0 } : resolveHorrorRisk(); // Obyčejná prohra může přinést riziko, tajná kombinace zůstane přesná.
+      horrorRisk = secretOutcome ? { kind: "none", loss: 0 } : resolveHorrorRisk(); // Obyčejná prohra může přinést pouze smrt, tajná kombinace zůstane přesná.
     } // Uzavírá výběr pevné nebo náhodné hororové události.
     const historyKind = horrorRisk.kind === "death" ? "horror-death" : horrorRisk.kind === "curse" ? "horror-curse" : "loss"; // Zvolí odpovídající typ záznamu.
     const historyTitle = horrorRisk.kind === "death" ? "SMRT: " + payout.title : horrorRisk.kind === "curse" ? "KLETBA: " + payout.title : payout.title; // Zapíše kletbu nebo smrt čitelně do historie.
@@ -853,7 +853,7 @@ function activateHorrorMode() { // Otevře hororový svět dramatickým přechod
   }); // Uzavírá přípravu hororových válců.
   elements.machineStatusText.textContent = "NĚCO SE PROBUDILO"; // Zobrazí první varování během přechodu.
   elements.machineStatus.dataset.state = "horror"; // Přepne stavový štítek do krvavého hororového vzhledu.
-  if (!ultimateShowcaseRunning) setMessage("20 % šance na kletbu, 4 % na smrt. Duchové 20×, netopýři 15×, sedmičky a smrtka 50×, tři démoni 100×. Zpět: 911.", "loss"); // Při běžném vstupu vysvětlí rizika; ukázka ponechá svůj popis přechodu.
+  if (!ultimateShowcaseRunning) setMessage("Kletby spouští jen konkrétní symbolové kombinace. 4 % šance na smrt. Duchové 20×, netopýři 15×, sedmičky a smrtka 50×, tři démoni 100×. Zpět: 911.", "loss"); // Při vstupu vysvětlí konkrétní kletby i náhodné riziko smrti.
   setControlsDisabled(true); // Během vstupní animace zabrání spuštění tahu pod přechodovou vrstvou.
   updateStats(); // Obnoví údaje po vstupu do hororu.
   horrorTransitionTimer = window.setTimeout(function () { // Nechá temný přechod několik sekund doznít.
@@ -907,7 +907,7 @@ function triggerHorrorEffect(kind) { // Spustí krátké zatřesení a krvavý z
   }, effectDuration); // Nastaví délku kletby nebo kompletního smrtícího rozpadu.
 } // Uzavírá funkci hororových efektů.
 
-function resolveHorrorRisk() { // Náhodně rozhodne, zda si temnota vezme část zůstatku nebo celý život.
+function resolveHorrorRisk() { // Náhodně rozhodne pouze o smrti; kletby spouští výhradně symbolové kombinace.
   if (!state.horrorMode) return { kind: "none", loss: 0 }; // V běžném režimu zůstává hra bez hororových postihů.
   const dangerRoll = Math.random(); // Vylosuje nebezpečí pro právě dokončené kolo.
   if (dangerRoll < 0.04) { // Čtyři procenta kol končí smrtí a ztrátou všech kreditů.
@@ -917,12 +917,7 @@ function resolveHorrorRisk() { // Náhodně rozhodne, zda si temnota vezme čás
     document.body.classList.add("horror-dead"); // Ztmaví automat a ponechá na něm stopu po smrti.
     return { kind: "death", loss: lostCredits }; // Vrátí informaci o smrti a výši ztracených kreditů.
   } // Uzavírá větev smrtícího výsledku.
-  if (dangerRoll < 0.24) { // Dalších dvacet procent kol končí kletbou, která vezme polovinu zůstatku.
-    const creditsBeforeCurse = state.credits; // Zapamatuje celkový zůstatek včetně právě vyplacené výhry.
-    state.credits = Math.floor(creditsBeforeCurse / 2); // Ponechá hráči jen polovinu kreditů.
-    return { kind: "curse", loss: creditsBeforeCurse - state.credits }; // Vrátí informaci o kletbě a odebrané částce.
-  } // Uzavírá větev kletby.
-  return { kind: "none", loss: 0 }; // Ve zbývajících případech neudělí žádný zvláštní postih.
+  return { kind: "none", loss: 0 }; // Bez smrti už náhodné riziko kredity nemění; kletby řeší pouze výsledek válců.
 } // Uzavírá funkci losování hororového rizika.
 
 function dispatchShowcaseCode(code) { // Odešle číslice přes stejné klávesové rozpoznávání, které používají hráči.
