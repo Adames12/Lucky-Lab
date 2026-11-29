@@ -19,10 +19,14 @@ const CLASSIC_GLITCH_DURATION = 780; // Délka nejkratšího nenápadného blikn
 const CLASSIC_GLITCH_RETRY_DELAY = 9000; // Odklad rušení, pokud jeho plánovaný okamžik překryje jiná animace.
 const CLASSIC_GLITCH_STAGE_TWO_AFTER = 45000; // Čas hraní, po kterém se signál začne objevovat častěji.
 const CLASSIC_GLITCH_STAGE_THREE_AFTER = 105000; // Čas hraní, po kterém se výpadky stanou výraznějšími.
-const CLASSIC_AUTO_HORROR_AFTER = 180000; // Doba aktivního hraní před úplným probuzením režimu 666.
+const CLASSIC_GLITCH_STAGE_FOUR_AFTER = 150000; // Od dvou a půl minuty přidá nejhustší poruchy obrazu.
+const CLASSIC_HORROR_CHANCE_START_AFTER = 45000; // Náhodný přechod může začít až po úvodní klidné fázi.
+const CLASSIC_HORROR_CHANCE_MAX_AFTER = 180000; // Po třech minutách dosáhne šance na event svého maxima.
+const CLASSIC_HORROR_CHANCE_INITIAL = .015; // Při začátku eskalace dává každé události malou šanci na přechod.
+const CLASSIC_HORROR_CHANCE_MAX = .12; // Udržuje přechod vzácný i při dlouhém hraní.
 const CLASSIC_HORROR_BREACH_DURATION = 2400; // Délka posledního výpadku před automatickým přechodem do hororu.
-const CLASSIC_EVENT_CODES = { "4441": 1, "4442": 2, "4443": 3 }; // Kódy 4441 až 4443 ručně spustí jednotlivé stupně poruch.
-const WIN_ANIMATION_DURATIONS = { reducedMotion: 700, pair: 3400, triple: 3600, diamonds: 5200, jackpot: 6500, horrorJackpot: 8800, demonJackpot: 14200 }; // Zkrátí běžnou trojici na dobu jejího titulku a zachová delší vzácné oslavy.
+const CLASSIC_EVENT_CODES = { "4441": 1, "4442": 2, "4443": 3, "4445": 4 }; // Kódy 4441 až 4443 a 4445 ručně spustí jednotlivé stupně poruch.
+const WIN_ANIMATION_DURATIONS = { reducedMotion: 700, pair: 3400, triple: 3600, diamonds: 5200, jackpot: 6500, horrorJackpot: 8800, demonJackpot: 13600 }; // Ukončí i démonický jackpot ve chvíli, kdy společně dohasnou jeho vrstvy.
 const SECRET_SPIN_RESULTS = { // Předem určené výsledky dostupné skrytou klávesovou kombinací.
   "1": ["cherry", "cherry", "star"], // Kód 7771 vynutí dvojici stejných symbolů.
   "2": ["cherry", "cherry", "cherry"], // Kód 7772 vynutí tři stejné běžné symboly.
@@ -46,27 +50,47 @@ const HORROR_SPECIAL_SPIN_RESULTS = { // Tajné kódy 6661 až 6669 vynutí konk
   "6668": ["reaper", "reaper", "reaper"], // Tři smrtky vyplatí hlavní hororový jackpot.
   "6669": ["demon", "demon", "demon"], // Tři démoni vyplatí nový stonásobný hororový jackpot.
 }; // Uzavírá seznam tajných hororových kombinací.
-const ULTIMATE_SHOWCASE_STEPS = [ // Výsledky, kterými kód 8888 projde oba herní světy od běžné prohry po smrt.
-  { code: null, results: ["cherry", "seven", "diamond"], horror: false, kind: "loss", duration: 700 }, // Ověří klasickou prohru.
-  { code: "7771", results: ["cherry", "cherry", "star"], horror: false, kind: "pair", duration: 3550 }, // Ověří klasickou dvojici.
-  { code: "7772", results: ["cherry", "cherry", "cherry"], horror: false, kind: "triple", duration: 3750 }, // Ověří klasickou trojici v nové kratší délce.
-  { code: "7773", results: ["diamond", "diamond", "diamond"], horror: false, kind: "diamonds", duration: 5350 }, // Ověří diamantovou výhru.
-  { code: "7774", results: ["seven", "seven", "seven"], horror: false, kind: "jackpot", duration: 6650 }, // Ověří klasický jackpot.
-  { code: "6661", results: ["skull", "skull", "skull"], horror: true, kind: "horror-curse", duration: 2450 }, // Přepne do hororu a ověří kletbu lebky.
-  { code: null, results: ["skull", "ghost", "bat"], horror: true, kind: "loss", duration: 700 }, // Ověří běžnou prohru v hororu.
-  { code: "7771", results: ["skull", "skull", "ghost"], horror: true, kind: "pair", duration: 3550 }, // Ověří hororovou dvojici.
-  { code: "7772", results: ["ghost", "ghost", "ghost"], horror: true, kind: "triple", duration: 3750 }, // Ověří seanci duchů v nové kratší délce.
-  { code: "7773", results: ["eye", "eye", "eye"], horror: true, kind: "horror-curse", duration: 2450 }, // Ověří kletbu tří očí.
-  { code: "7774", results: ["reaper", "reaper", "reaper"], horror: true, kind: "jackpot", duration: 8950 }, // Ověří hororový jackpot smrtky.
-  { code: "6662", results: ["ghost", "ghost", "ghost"], horror: true, kind: "triple", duration: 3750 }, // Ověří samostatný kód výhry duchů.
-  { code: "6663", results: ["eye", "eye", "eye"], horror: true, kind: "horror-curse", duration: 2450 }, // Ověří samostatný kód kletby oka.
-  { code: "6665", results: ["bat", "bat", "bat"], horror: true, kind: "triple", duration: 3750 }, // Ověří krvavý měsíc v nové kratší délce.
-  { code: "6666", results: ["eye", "eye", "skull"], horror: true, kind: "horror-curse", duration: 2450 }, // Ověří zrcadlovou kletbu.
-  { code: "6667", results: ["seven", "seven", "seven"], horror: true, kind: "jackpot", duration: 8950 }, // Ověří hororový jackpot sedmiček.
-  { code: "6668", results: ["reaper", "reaper", "reaper"], horror: true, kind: "jackpot", duration: 8950 }, // Ověří samostatný kód jackpotu smrtky.
-  { code: "6669", results: ["demon", "demon", "demon"], horror: true, kind: "jackpot", duration: 14350 }, // Ověří ultimátní démonický jackpot.
-  { code: "6664", results: ["tombstone", "tombstone", "tombstone"], horror: true, kind: "horror-death", duration: 5700 }, // Poslední hororový výsledek ověří smrt a rozpad automatu.
+const ULTIMATE_SHOWCASE_STEPS = [ // Kód 000 provede jasně popsanou ukázku všech hlavních výsledků automatu.
+  { code: null, results: ["cherry", "seven", "diamond"], horror: false, kind: "loss", duration: 700, description: "KLASIKA · PROHRA — tři různé symboly, bez výhry." }, // Ukáže běžnou klasickou prohru.
+  { code: "7771", results: ["cherry", "cherry", "star"], horror: false, kind: "pair", duration: 3550, description: "KLASIKA · DVOJICE — dvě třešně, drobná výherní animace." }, // Ukáže malou výhru za dva stejné symboly.
+  { code: "7772", results: ["cherry", "cherry", "cherry"], horror: false, kind: "triple", duration: 3750, description: "KLASIKA · TROJICE — tři třešně, zlatá oslava výhry." }, // Ukáže klasickou trojici a její zlaté konfety.
+  { code: "7773", results: ["diamond", "diamond", "diamond"], horror: false, kind: "diamonds", duration: 5350, description: "KLASIKA · DIAMANTY — tři kameny, modrá krystalová animace." }, // Ukáže speciální diamantovou výhru.
+  { code: "7774", results: ["seven", "seven", "seven"], horror: false, kind: "jackpot", duration: 6650, description: "KLASIKA · JACKPOT — tři sedmičky, velká zlatá oslava." }, // Ukáže hlavní klasický jackpot.
+  { code: "6661", results: ["skull", "skull", "skull"], horror: true, kind: "horror-curse", duration: 2450, description: "KLETBA LEBKY — tři lebky seberou polovinu zůstatku." }, // Ukáže kletbu lebky po samostatném přechodu do hororu.
+  { code: null, results: ["skull", "ghost", "bat"], horror: true, kind: "loss", duration: 700, description: "HOROR · PROHRA — nesourodé symboly, temná proherní hláška." }, // Ukáže běžnou prohru v režimu 666.
+  { code: "7771", results: ["skull", "skull", "ghost"], horror: true, kind: "pair", duration: 3550, description: "HOROR · DVOJICE — dvě lebky, menší výhra v temném stylu." }, // Ukáže hororovou dvojici.
+  { code: "7772", results: ["ghost", "ghost", "ghost"], horror: true, kind: "triple", duration: 3750, description: "SEANCE DUCHŮ — tři přízraky a výhra dvacetinásobku sázky." }, // Ukáže výherní seanci duchů.
+  { code: "7773", results: ["eye", "eye", "eye"], horror: true, kind: "horror-curse", duration: 2450, description: "ZLÉ OKO — tři oči spustí kletbu a odeberou čtvrtinu kreditu." }, // Ukáže kletbu tří očí.
+  { code: "7774", results: ["reaper", "reaper", "reaper"], horror: true, kind: "jackpot", duration: 8950, description: "ŽNĚ SMRTI — tři smrtky, hororový jackpot a temná oslava." }, // Ukáže hororový jackpot smrtky.
+  { code: "6662", results: ["ghost", "ghost", "ghost"], horror: true, kind: "triple", duration: 3750, description: "KÓD 6662 · DUCHOVÉ — zvláštní tajný tah se seancí a výhrou." }, // Ukáže samostatný kód výhry duchů.
+  { code: "6663", results: ["eye", "eye", "eye"], horror: true, kind: "horror-curse", duration: 2450, description: "KÓD 6663 · OKO — tajný tah vyvolá kletbu tří očí." }, // Ukáže samostatný kód kletby oka.
+  { code: "6665", results: ["bat", "bat", "bat"], horror: true, kind: "triple", duration: 3750, description: "KRVAVÝ MĚSÍC — tři netopýři, výhra patnáctinásobku sázky." }, // Ukáže výhru krvavého měsíce.
+  { code: "6666", results: ["eye", "eye", "skull"], horror: true, kind: "horror-curse", duration: 2450, description: "ZRCADLOVÁ KLETBA — dvě oči a lebka vezmou pětinu kreditu." }, // Ukáže kombinovanou zrcadlovou kletbu.
+  { code: "6667", results: ["seven", "seven", "seven"], horror: true, kind: "jackpot", duration: 8950, description: "PROKLETÉ SEDMIČKY — hororový jackpot s temnými sedmičkami." }, // Ukáže hororový jackpot sedmiček.
+  { code: "6668", results: ["reaper", "reaper", "reaper"], horror: true, kind: "jackpot", duration: 8950, description: "KÓD 6668 · SMRTKA — tajný tah otevře hororový jackpot." }, // Ukáže druhý samostatný kód jackpotu smrtky.
+  { code: "6669", results: ["demon", "demon", "demon"], horror: true, kind: "jackpot", duration: 13600, description: "DÉMONŮV JACKPOT — tři démoni, stonásobná výhra a ultimátní animace." }, // Ukáže největší démonický jackpot a čeká přesně na dohasnutí jeho vrstev.
+  { code: "6664", results: ["tombstone", "tombstone", "tombstone"], horror: true, kind: "horror-death", duration: 5700, description: "SMRT A ROZPAD — náhrobky přivolají smrtku a rozbijí automat." }, // Jako poslední ukáže smrtící animaci i rozpad skříně.
 ]; // Uzavírá posloupnost všech předváděných výsledků.
+const CLASSIC_SHOWCASE_EVENTS = [ // Kód 000 nejdřív přehraje všechny rušivé eventy v pevném pořadí.
+  { stage: 1, variant: "classic-signal-glitch--whisper", duration: 780, description: "TICHÝ SIGNÁL — na zlatém automatu se mihne slabá stopa 666." }, // Ukáže první nenápadné zašeptání temného režimu.
+  { stage: 1, variant: "classic-signal-glitch--reel-skip", duration: 780, description: "PŘESKOČENÍ VÁLCE — obraz rámu krátce škubne, výsledek kola se nemění." }, // Ukáže krátký výpadek rámu bez zásahu do hry.
+  { stage: 1, variant: "classic-signal-glitch--lever-shadow", duration: 780, description: "STÍN PÁKY — pákou jako by pohnulo něco neviditelného." }, // Ukáže samovolné cuknutí páky.
+  { stage: 1, variant: "classic-signal-glitch--lamp-flicker", duration: 780, description: "PORUCHA SVĚTEL — kontrolky probliknou studenou barvou." }, // Ukáže první světelnou závadu.
+  { stage: 2, variant: "classic-signal-glitch--split", duration: 1100, description: "ROZDVOJENÝ OBRAZ — rámeček válců se na okamžik rozjede." }, // Ukáže druhý stupeň poruchy rámečku.
+  { stage: 2, variant: "classic-signal-glitch--scan", duration: 1100, description: "CHYBA ČÍSLIC — číslo nad válci se barevně rozmaže a vrátí." }, // Ukáže zdvojení kasinového čísla.
+  { stage: 2, variant: "classic-signal-glitch--reel-ghost", duration: 1100, description: "PŘÍZRAK VE VÁLCI — přes prostřední symbol probleskne šestka." }, // Ukáže falešný symbol bez změny skutečného výsledku.
+  { stage: 2, variant: "classic-signal-glitch--signal-message", duration: 1100, description: "ZPRÁVA ZE SIGNÁLU — čelo automatu na okamžik vypíše SIGNÁL?" }, // Ukáže krátkou tajemnou zprávu.
+  { stage: 3, variant: "classic-signal-glitch--fracture", duration: 1500, description: "PRASKLINA OBRAZU — kolem skříně se objeví temný záblesk." }, // Ukáže třetí stupeň rozpadání obrazu.
+  { stage: 3, variant: "classic-signal-glitch--echo", duration: 1500, description: "ČÍSELNÁ OZVĚNA — číslice 777 se krátce zdvojí." }, // Ukáže výraznější ozvěnu čísla.
+  { stage: 3, variant: "classic-signal-glitch--blackout", duration: 1500, description: "KRÁTKÝ BLACKOUT — spodní zlatý panel několikrát pohltí tma." }, // Ukáže krátké zhasnutí herního panelu.
+  { stage: 3, variant: "classic-signal-glitch--phantom-message", duration: 1500, description: "VZKAZ Z TMY — na automatu probleskne NEJSI TU SÁM." }, // Ukáže přízračnou větu na čele skříně.
+  { stage: 3, variant: "classic-signal-glitch--cabinet-shift", duration: 1500, description: "POHYB SKŘÍNĚ — automat se sám nepatrně posune." }, // Ukáže samovolný pohyb kabinetu.
+  { stage: 4, variant: "classic-signal-glitch--blackout", duration: 1900, description: "SILNÝ BLACKOUT — temnota na chvíli pohltí celý zlatý panel." }, // Ukáže zesílený blackout posledního stupně.
+  { stage: 4, variant: "classic-signal-glitch--phantom-message", duration: 1900, description: "POSLEDNÍ VZKAZ — přízračné varování se vrátí v silnější podobě." }, // Ukáže zesílenou zprávu před průlomem.
+  { stage: 4, variant: "classic-signal-glitch--cabinet-shift", duration: 1900, description: "OTŘES SKŘÍNĚ — automat se prudceji zachvěje." }, // Ukáže silnější pohyb kabinetu.
+  { stage: 4, variant: "classic-signal-glitch--reel-ghost", duration: 1900, description: "DUCH VÁLCE — šestka zůstane přes válcem o chvíli déle." }, // Ukáže zesílený falešný symbol.
+  { stage: 4, variant: "classic-signal-glitch--blackout", duration: 1900, compound: true, description: "SOUČASNÁ PORUCHA — zhasnou světla, cukne páka a číslice se rozdvojí." }, // Ukáže několik závad současně.
+]; // Uzavírá pevný seznam všech klasických poruchových eventů.
 let secretCodeBuffer = ""; // Dočasně ukládá právě zadávané číslice tajného kódu.
 let secretCodeTimer = 0; // Uchovává časovač, který po prodlevě zapomene nedokončený kód.
 let secretWordBuffer = ""; // Dočasně ukládá písmena tajného slova.
@@ -216,7 +240,7 @@ let winFxTimer; // ID časovače, který ukončuje výherní animaci.
 function clearClassicGlitchEffect() { // Okamžitě uklidí právě probíhající klasické rušení.
   window.clearTimeout(classicGlitchClearTimer); // Zruší časovač, který by jinak později znovu měnil třídu stránky.
   classicGlitchClearTimer = 0; // Označí, že už neběží časovaný konec rušení.
-  document.body.classList.remove("classic-signal-glitch", "classic-signal-stage-1", "classic-signal-stage-2", "classic-signal-stage-3", "classic-signal-glitch--whisper", "classic-signal-glitch--reel-skip", "classic-signal-glitch--split", "classic-signal-glitch--scan", "classic-signal-glitch--fracture", "classic-signal-glitch--echo", "classic-signal-glitch--breach"); // Vrátí automat do čistého stavu bez zbytkového bliknutí.
+  document.body.classList.remove("classic-signal-glitch", "classic-signal-stage-1", "classic-signal-stage-2", "classic-signal-stage-3", "classic-signal-stage-4", "classic-signal-glitch--whisper", "classic-signal-glitch--reel-skip", "classic-signal-glitch--lever-shadow", "classic-signal-glitch--lamp-flicker", "classic-signal-glitch--split", "classic-signal-glitch--scan", "classic-signal-glitch--reel-ghost", "classic-signal-glitch--signal-message", "classic-signal-glitch--fracture", "classic-signal-glitch--echo", "classic-signal-glitch--blackout", "classic-signal-glitch--phantom-message", "classic-signal-glitch--cabinet-shift", "classic-signal-glitch--compound", "classic-signal-glitch--breach"); // Vrátí automat do čistého stavu bez zbytkového bliknutí.
 } // Uzavírá okamžité odstranění vizuálního rušení.
 
 function stopClassicGlitch() { // Zastaví plánovaný signál při vstupu do jiného herního dění.
@@ -234,10 +258,18 @@ function getClassicSessionElapsed() { // Vrací aktivní čas klasického hraní
 
 function getClassicGlitchStage() { // Vybere stupeň poruch podle délky aktivního hraní.
   const elapsed = getClassicSessionElapsed(); // Zjistí, jak dlouho hráč skutečně sleduje klasickou hru.
+  if (elapsed >= CLASSIC_GLITCH_STAGE_FOUR_AFTER) return 4; // V závěrečné půlminutě spojí nejvýraznější druhy rušení.
   if (elapsed >= CLASSIC_GLITCH_STAGE_THREE_AFTER) return 3; // Po 105 sekundách spustí nejvýraznější předzvěsti.
   if (elapsed >= CLASSIC_GLITCH_STAGE_TWO_AFTER) return 2; // Po 45 sekundách přidá častější a pestřejší výpadky.
   return 1; // Na začátku ponechá jen občasné nenápadné bliknutí.
 } // Uzavírá výběr stupně událostí.
+
+function getClassicHorrorChance() { // Vypočítá náhodnou šanci na přechod podle délky aktivního hraní.
+  const elapsed = getClassicSessionElapsed(); // Změří čas hraní bez skryté karty.
+  if (elapsed < CLASSIC_HORROR_CHANCE_START_AFTER) return 0; // Během úvodní fáze zůstane automat bezpečně v klasickém režimu.
+  const progress = Math.min(1, (elapsed - CLASSIC_HORROR_CHANCE_START_AFTER) / (CLASSIC_HORROR_CHANCE_MAX_AFTER - CLASSIC_HORROR_CHANCE_START_AFTER)); // Plynule zvyšuje pravděpodobnost od začátku k jejímu stropu.
+  return CLASSIC_HORROR_CHANCE_INITIAL + (CLASSIC_HORROR_CHANCE_MAX - CLASSIC_HORROR_CHANCE_INITIAL) * progress; // Vrátí šanci mezi 1,5 a 12 procenty pro jeden event.
+} // Uzavírá výpočet náhodného přechodu do hororu.
 
 function resetClassicEscalation() { // Vrátí postupné strašení na začátek nové klasické návštěvy.
   stopClassicGlitch(); // Odstraní staré časovače i rozehraný výpadek.
@@ -257,11 +289,11 @@ function cancelClassicHorrorBreach() { // Zruší závěrečný přechod, když 
   setControlsDisabled(false); // Znovu povolí hru, pokud ji závěrečné varování na chvíli zamklo.
 } // Uzavírá zrušení závěrečného přechodu.
 
-function startClassicHorrorBreach() { // Přehraje poslední silnou závadu a potom automaticky otevře režim 666.
+function startClassicHorrorBreach(showcase = false) { // Přehraje poslední silnou závadu a potom automaticky otevře režim 666.
   if (classicHorrorTriggerTimer) return; // Nedovolí ručnímu ani automatickému kódu založit dva přechody současně.
   window.clearTimeout(classicGlitchTimer); // Zastaví běžný plán událostí, aby nepřekryl závěrečné varování.
   classicGlitchTimer = 0; // Označí, že běžná událost už nečeká.
-  if (!canShowClassicGlitch()) { // Počká na klidný okamžik, pokud právě běží kolo nebo výherní animace.
+  if (!canShowClassicGlitch(showcase)) { // Počká na klidný okamžik, pokud právě běží kolo nebo výherní animace.
     classicHorrorTriggerTimer = window.setTimeout(function () { // Zkusí závěrečný přechod znovu po krátké prodlevě.
       classicHorrorTriggerTimer = 0; // Označí konec bezpečnostní prodlevy.
       startClassicHorrorBreach(); // Zopakuje kontrolu, až doběhne právě probíhající herní scéna.
@@ -269,9 +301,9 @@ function startClassicHorrorBreach() { // Přehraje poslední silnou závadu a po
     return; // Nespustí finální přechod přes aktivní herní scénu.
   } // Uzavírá odložení závěrečné závady.
   document.body.classList.add("classic-signal-glitch", "classic-signal-stage-3", "classic-signal-glitch--breach"); // Rozběhne nejvýraznější varovný výpadek.
-  elements.machineStatusText.textContent = "SIGNÁL PŘEBÍRÁ STROJ"; // Oznámí, že starý automat ztrácí kontrolu.
+  elements.machineStatusText.textContent = showcase ? "UDÁLOST · PRŮLOM DO 666" : "SIGNÁL PŘEBÍRÁ STROJ"; // Při ukázce pojmenuje průlom, jinak oznámí ztrátu kontroly.
   elements.machineStatus.dataset.state = "spinning"; // Rozbliká stavovou kontrolku jako při posledním výpadku.
-  setMessage("Obraz se láme. Něco se probouzí uvnitř…", "loss"); // Připraví hráče na závěrečné přepnutí režimu.
+  if (!showcase) setMessage("Obraz se láme. Něco se probouzí uvnitř…", "loss"); // Při ukázce ponechá předem zobrazený popis události.
   setControlsDisabled(true); // Zamkne tah jen během poslední krátké přechodové závady.
   classicHorrorTriggerTimer = window.setTimeout(function () { // Po varovném výpadku skutečně přepne automat do hororu.
     classicHorrorTriggerTimer = 0; // Označí konec odpočtu před spuštěním změny režimu.
@@ -279,24 +311,26 @@ function startClassicHorrorBreach() { // Přehraje poslední silnou závadu a po
   }, CLASSIC_HORROR_BREACH_DURATION); // Nechá předzvěst doznít dvě sekundy a čtyři desetiny.
 } // Uzavírá automatické probuzení hororového režimu.
 
-function playClassicGlitch(stage) { // Spustí ručně nebo náhodně vybranou poruchu odpovídající stupni eskalace.
-  if (!canShowClassicGlitch()) return false; // Nezasáhne do roztočení, výhry, přechodu ani režimu 666.
+function playClassicGlitch(stage, forcedVariant = null, forceCompound = false, showcase = false) { // Spustí náhodnou nebo ukázkou určenou poruchu odpovídající stupni eskalace.
+  if (!canShowClassicGlitch(showcase)) return false; // Nezasáhne do roztočení, výhry, přechodu ani režimu 666.
   window.clearTimeout(classicGlitchTimer); // Zruší naplánovaný výpadek, aby se dvě události nepřekrývaly.
   classicGlitchTimer = 0; // Označí, že nový plánovaný výpadek zatím nečeká.
   clearClassicGlitchEffect(); // Odstraní starou animaci ještě před spuštěním nové.
-  const variants = stage === 1 ? ["classic-signal-glitch--whisper", "classic-signal-glitch--reel-skip"] : stage === 2 ? ["classic-signal-glitch--split", "classic-signal-glitch--scan"] : ["classic-signal-glitch--fracture", "classic-signal-glitch--echo"]; // Vybere vzhled události z odpovídajícího stupně.
-  const variant = variants[Math.floor(Math.random() * variants.length)]; // Zajistí, že ani stejný kód nevypadá pokaždé totožně.
-  const duration = stage === 1 ? CLASSIC_GLITCH_DURATION : stage === 2 ? 1100 : 1500; // Prodlužuje poruchy postupně podle jejich síly.
+  const variants = stage === 1 ? ["classic-signal-glitch--whisper", "classic-signal-glitch--reel-skip", "classic-signal-glitch--lever-shadow", "classic-signal-glitch--lamp-flicker"] : stage === 2 ? ["classic-signal-glitch--split", "classic-signal-glitch--scan", "classic-signal-glitch--reel-ghost", "classic-signal-glitch--signal-message"] : stage === 3 ? ["classic-signal-glitch--fracture", "classic-signal-glitch--echo", "classic-signal-glitch--blackout", "classic-signal-glitch--phantom-message", "classic-signal-glitch--cabinet-shift"] : ["classic-signal-glitch--blackout", "classic-signal-glitch--phantom-message", "classic-signal-glitch--cabinet-shift", "classic-signal-glitch--reel-ghost"]; // Vybere z širší nabídky různých událostí pro každý stupeň.
+  const variant = forcedVariant || variants[Math.floor(Math.random() * variants.length)]; // Ukázka použije popsaný efekt, běžná hra zachová náhodnou obměnu.
+  const compound = forceCompound || (stage >= 3 && Math.random() < .38); // Ukázka vynutí souběh, běžná hra jej ve vyšších stupních občas přidá.
+  const duration = stage === 1 ? CLASSIC_GLITCH_DURATION : stage === 2 ? 1100 : stage === 3 ? 1500 : 1900; // Prodlužuje poruchy postupně podle jejich síly.
   document.body.classList.add("classic-signal-glitch", "classic-signal-stage-" + stage, variant); // Na krátkou dobu přidá odpovídající poruchový vzhled.
+  if (compound) document.body.classList.add("classic-signal-glitch--compound"); // Občas přidá světelný záchvěv a stín páky současně.
   classicGlitchClearTimer = window.setTimeout(function () { // Naplánuje bezpečné odstranění všech dočasných vizuálních tříd.
     clearClassicGlitchEffect(); // Vrátí automat do běžného vzhledu bez zbytkového artefaktu.
-    scheduleClassicGlitch(); // Obnoví běžné čekání na další náhodnou událost.
+    if (!showcase) scheduleClassicGlitch(); // Běžná událost naplánuje další signál, ukázka zachová své pevné pořadí.
   }, duration); // Ukončí i nejsilnější běžný efekt nejpozději po jedné a půl sekundě.
   return true; // Potvrdí, že se porucha skutečně spustila.
 } // Uzavírá přehrání jedné poruchové události.
 
-function canShowClassicGlitch() { // Ověří, že je klidná chvíle pro krátký výpadek signálu.
-  return !state.horrorMode && !state.horrorDead && !state.isSpinning && !ultimateShowcaseRunning && document.visibilityState === "visible" && elements.resetOverlay.hidden && !elements.winFx.classList.contains("show") && !document.body.classList.contains("classic-signal-glitch") && !document.body.classList.contains("horror-transition-in") && !document.body.classList.contains("horror-transition-out") && !document.body.classList.contains("horror-curse-effect") && !document.body.classList.contains("horror-death-effect"); // Povolí efekt jen ve viditelné a klidné klasické hře.
+function canShowClassicGlitch(allowShowcase = false) { // Ověří, že je klidná chvíle pro krátký výpadek signálu.
+  return !state.horrorMode && !state.horrorDead && !state.isSpinning && (!ultimateShowcaseRunning || allowShowcase) && document.visibilityState === "visible" && elements.resetOverlay.hidden && !elements.winFx.classList.contains("show") && !document.body.classList.contains("classic-signal-glitch") && !document.body.classList.contains("horror-transition-in") && !document.body.classList.contains("horror-transition-out") && !document.body.classList.contains("horror-curse-effect") && !document.body.classList.contains("horror-death-effect"); // Povolí efekt jen ve viditelné a klidné klasické hře nebo v řízené ukázce.
 } // Uzavírá kontrolu bezpečného okamžiku pro rušení.
 
 function scheduleClassicGlitch(delay = null) { // Naplánuje další diskrétní bliknutí jen pro klasický režim.
@@ -304,23 +338,20 @@ function scheduleClassicGlitch(delay = null) { // Naplánuje další diskrétní
   classicGlitchTimer = 0; // Uvolní označení před vytvořením nového časovače.
   if (state.horrorMode || state.horrorDead || ultimateShowcaseRunning || document.visibilityState !== "visible") return; // Plánuje signál jen ve viditelné klasické hře mimo automatickou ukázku.
   const stage = getClassicGlitchStage(); // Zjistí, jak výrazné mají být další závady podle délky hraní.
-  if (getClassicSessionElapsed() >= CLASSIC_AUTO_HORROR_AFTER) { // Zkontroluje, zda už nadešel čas na úplný přechod do režimu 666.
-    startClassicHorrorBreach(); // Spustí závěrečné varování nebo ho odloží do klidného okamžiku.
-    return; // Nedává další drobný výpadek, když už se má probudit celý režim.
-  } // Uzavírá kontrolu času automatického přechodu.
-  const stageMinDelay = stage === 1 ? CLASSIC_GLITCH_MIN_DELAY : stage === 2 ? 22000 : 13000; // Zkracuje čekání po každém stupni eskalace.
-  const stageMaxDelay = stage === 1 ? CLASSIC_GLITCH_MAX_DELAY : stage === 2 ? 34000 : 22000; // Zvyšuje četnost událostí, jak dlouho hra běží.
+  const stageMinDelay = stage === 1 ? CLASSIC_GLITCH_MIN_DELAY : stage === 2 ? 22000 : stage === 3 ? 13000 : 8000; // Zkracuje čekání po každém stupni eskalace.
+  const stageMaxDelay = stage === 1 ? CLASSIC_GLITCH_MAX_DELAY : stage === 2 ? 34000 : stage === 3 ? 22000 : 14000; // V poslední fázi dovolí poruchám přicházet každých osm až čtrnáct sekund.
   const nextDelay = delay === null ? stageMinDelay + Math.random() * (stageMaxDelay - stageMinDelay) : delay; // Zvolí prodlevu podle stupně nebo bezpečný odklad.
   classicGlitchTimer = window.setTimeout(function () { // Po náhodném čase znovu ověří, zda je automat v klidu.
     classicGlitchTimer = 0; // Označí, že čekající časovač právě doběhl.
-    if (getClassicSessionElapsed() >= CLASSIC_AUTO_HORROR_AFTER) { // Přeskočí drobný efekt, pokud mezitím nadešel čas probuzení hororu.
-      startClassicHorrorBreach(); // Spustí závěrečné varování při první bezpečné příležitosti.
-      return; // Ukončí plánování obyčejného výpadku.
-    } // Uzavírá kontrolu závěrečné fáze.
     if (!canShowClassicGlitch()) { // Odloží signál, pokud mezitím začala hra, výhra nebo přechod.
       scheduleClassicGlitch(CLASSIC_GLITCH_RETRY_DELAY); // Zkusí to znovu až po odeznění rušivého dění.
       return; // Neukáže efekt ve chvíli, kdy by překážel jiné scéně.
     } // Uzavírá odložení rušení během jiné animace.
+    const horrorChance = getClassicHorrorChance(); // Zjistí, zda už mohou začít náhodné pokusy o přechod.
+    if (Math.random() < horrorChance) { // Každý klidný event losuje přechod samostatně, bez pevně daného času.
+      startClassicHorrorBreach(); // Při úspěšném losu spustí závěrečné varování a otevře režim 666.
+      return; // Zabrání souběžnému spuštění běžné poruchy.
+    } // Uzavírá náhodný hod o přechod do hororu.
     playClassicGlitch(stage); // Pustí jednu náhodnou událost odpovídající aktuálnímu stupni.
   }, nextDelay); // Nastaví čas dalšího nenápadného signálu.
 } // Uzavírá plánovač klasického rušení.
@@ -752,7 +783,7 @@ function finishGame(results, bet, secretOutcome = false) { // Vyhodnotí výhru,
     elements.machineStatus.dataset.state = "ready"; // Vrátí původní barvu stavového štítku.
   } // Uzavírá výběr konečného stavu automatu.
   state.isSpinning = false; // Ukončí stav animace válců.
-  setControlsDisabled(document.body.classList.contains("horror-curse-effect") || document.body.classList.contains("horror-death-effect")); // Zamkne ovládání, dokud jumpscare nedoběhne, a smrt ponechá zamčenou.
+  setControlsDisabled(ultimateShowcaseRunning || document.body.classList.contains("horror-curse-effect") || document.body.classList.contains("horror-death-effect")); // Ponechá ovládání zamčené během ukázky, kletby, jumpscare i smrti.
 } // Uzavírá funkci finishGame.
 async function spin(forcedResults = null, secretOutcome = false) { // Ověří sázku, strhne kredit a asynchronně roztočí všechny tři válce.
   if (!Array.isArray(forcedResults)) forcedResults = null; // Klikací událost z běžného ovládání se nepovažuje za vynucený výsledek.
@@ -783,8 +814,8 @@ async function spin(forcedResults = null, secretOutcome = false) { // Ověří s
   state.credits -= bet; // Odečte vsazené kredity od zůstatku před roztočením válců.
   state.games += 1; // Započítá právě zahájené kolo.
   updateStats(); // Volá funkci updateStats, aby provedla příslušnou část logiky.
-  setMessage("Válce se roztáčejí. Držíme palce…", "spinning"); // Volá funkci setMessage, aby provedla příslušnou část logiky.
-  elements.machineStatusText.textContent = "VÁLCE SE TOČÍ"; // Změní text, který se zobrazí uživateli.
+  if (!ultimateShowcaseRunning) setMessage("Válce se roztáčejí. Držíme palce…", "spinning"); // Při ukázce ponechá popis aktuálního scénáře viditelný i během tahu.
+  if (!ultimateShowcaseRunning) elements.machineStatusText.textContent = "VÁLCE SE TOČÍ"; // Při běžném kole ukáže stav válců, během ukázky zachová její pořadové číslo.
   elements.machineStatus.dataset.state = "spinning"; // Uloží stav do datového atributu, podle kterého CSS přepne vzhled.
 
   const results = forcedResults || [randomSymbol(), randomSymbol(), randomSymbol()]; // Použije tajný předem určený výsledek, jinak vylosuje tři náhodné symboly.
@@ -822,12 +853,12 @@ function activateHorrorMode() { // Otevře hororový svět dramatickým přechod
   }); // Uzavírá přípravu hororových válců.
   elements.machineStatusText.textContent = "NĚCO SE PROBUDILO"; // Zobrazí první varování během přechodu.
   elements.machineStatus.dataset.state = "horror"; // Přepne stavový štítek do krvavého hororového vzhledu.
-  setMessage("20 % šance na kletbu, 4 % na smrt. Duchové 20×, netopýři 15×, sedmičky a smrtka 50×, tři démoni 100×. Zpět: 911.", "loss"); // Oznámí rizika i nejvzácnější démonickou kombinaci.
+  if (!ultimateShowcaseRunning) setMessage("20 % šance na kletbu, 4 % na smrt. Duchové 20×, netopýři 15×, sedmičky a smrtka 50×, tři démoni 100×. Zpět: 911.", "loss"); // Při běžném vstupu vysvětlí rizika; ukázka ponechá svůj popis přechodu.
   setControlsDisabled(true); // Během vstupní animace zabrání spuštění tahu pod přechodovou vrstvou.
   updateStats(); // Obnoví údaje po vstupu do hororu.
   horrorTransitionTimer = window.setTimeout(function () { // Nechá temný přechod několik sekund doznít.
     document.body.classList.remove("horror-transition-in"); // Odkryje plně rozsvícenou hororovou podobu automatu.
-    setControlsDisabled(false); // Po odhalení hororového automatu znovu povolí ovládání.
+    setControlsDisabled(ultimateShowcaseRunning); // Odemkne běžnou hru, ale ovládání ponechá zamčené při ukázce 000.
     horrorTransitionTimer = 0; // Označí konec vstupního přechodu.
   }, HORROR_ENTER_TRANSITION_DURATION); // Nastaví délku děsivého vstupního přechodu.
 } // Uzavírá funkci vstupu do hororového režimu.
@@ -855,7 +886,7 @@ function leaveHorrorMode() { // Vrátí hráče z hororu záchranným přechodem
     document.body.classList.remove("horror-transition-out"); // Vrátí stránku do čistého běžného vzhledu.
     setHorrorCopy(false); // Vrátí kasinové nápisy až ve chvíli, kdy se záchranné světlo zavře.
     elements.machineStatusText.textContent = "PŘIPRAVENO KE HŘE"; // Obnoví standardní text připraveného automatu.
-    setControlsDisabled(false); // Po návratu do běžného režimu znovu povolí ovládání.
+    setControlsDisabled(ultimateShowcaseRunning); // Po návratu odemkne běžnou hru, ale nepřeruší právě běžící ukázku.
     horrorTransitionTimer = 0; // Označí konec výstupního přechodu.
     resetClassicEscalation(); // Po návratu z hororu začne nová klasická eskalace od začátku.
     scheduleClassicGlitch(CLASSIC_GLITCH_FIRST_MIN_DELAY + Math.random() * (CLASSIC_GLITCH_FIRST_MAX_DELAY - CLASSIC_GLITCH_FIRST_MIN_DELAY)); // Nechá automat po návratu chvíli klidný.
@@ -871,7 +902,7 @@ function triggerHorrorEffect(kind) { // Spustí krátké zatřesení a krvavý z
   window.clearTimeout(horrorEffectTimer); // Zruší případný starší časovač animace.
   horrorEffectTimer = window.setTimeout(function () { // Naplánuje odebrání dočasného efektu po jeho dohrání.
     document.body.classList.remove(className); // Odebere pouze krátkodobou třesoucí nebo zábleskovou třídu.
-    setControlsDisabled(false); // Po jumpscare znovu povolí hru, pokud hráč nezemřel.
+    setControlsDisabled(ultimateShowcaseRunning); // Po jumpscare odemkne běžnou hru, ale zachová zámek ukázky.
     horrorEffectTimer = 0; // Uloží, že už neběží žádná časovaná hororová animace.
   }, effectDuration); // Nastaví délku kletby nebo kompletního smrtícího rozpadu.
 } // Uzavírá funkci hororových efektů.
@@ -923,7 +954,7 @@ function waitForShowcaseCondition(condition, label, timeout = 10000) { // Počk�
   }); // Uzavírá vrácený příslib.
 } // Uzavírá funkci waitForShowcaseCondition.
 
-async function runUltimateShowcase() { // Kód 8888 předvede všechny pevné kombinace, smrt a záchranu přes 911.
+async function runUltimateShowcase() { // Kód 000 provede popsanou ukázku všech hlavních výsledků a záchranu přes 911.
   if (ultimateShowcaseRunning) return; // Zabrání souběžnému spuštění druhého průletu.
   ultimateShowcaseRunning = true; // Zamkne tlačítka, páku, sázku i reset po dobu testu.
   stopClassicGlitch(); // Udrží automatickou ukázku čistou a bez náhodného rušení.
@@ -948,10 +979,42 @@ async function runUltimateShowcase() { // Kód 8888 předvede všechny pevné ko
     startingGames = state.games; // Uloží výchozí počet kol po přípravě.
     startingHistory = state.history.length; // Uloží výchozí délku historie po přípravě.
     startingJackpots = state.jackpots; // Uloží výchozí jackpoty po přípravě.
-    setMessage("TEST 8888 BĚŽÍ · klasický režim, všechny kódy 666, smrt a návrat 911.", "spinning"); // Vysvětlí automatickou ukázku bez přidání ovládacích prvků.
-    for (let index = 0; index < ULTIMATE_SHOWCASE_STEPS.length; index += 1) { // Provede jednotlivé scénáře ve stanoveném pořadí.
+    const showcaseTotal = CLASSIC_SHOWCASE_EVENTS.length + ULTIMATE_SHOWCASE_STEPS.length + 2; // Započítá poruchy, herní výsledky, průlom do hororu i závěrečný návrat.
+    setMessage("UKÁZKA 000 · uvidíš všechny klasické eventy a výsledky, potom průlom do 666, hororové výhry, kletby, smrt i návrat.", "spinning"); // Vysvětlí celý rozsah ukázky ještě před první scénou.
+    elements.machineStatusText.textContent = "UKÁZKA 00 / " + showcaseTotal; // Ukáže celkový počet pojmenovaných kroků celé přehlídky.
+    elements.machineStatus.dataset.state = "spinning"; // Zvýrazní stav automatu během přípravného oznámení.
+    await new Promise(function (resolve) { window.setTimeout(resolve, 900); }); // Nechá hráče přečíst úvodní informaci.
+    for (let index = 0; index < CLASSIC_SHOWCASE_EVENTS.length; index += 1) { // Před koly přehraje každou klasickou poruchu jednotlivě a ve stejném pořadí.
+      const event = CLASSIC_SHOWCASE_EVENTS[index]; // Načte právě předváděnou poruchu automatu.
+      const eventNumber = String(index + 1).padStart(2, "0"); // Připraví její dvouciferné pořadové číslo.
+      const progress = eventNumber + " / " + showcaseTotal; // Sjednotí číslování všech poruch, kol a přechodů.
+      setMessage("EVENT " + progress + " · " + event.description, "spinning"); // Předem vysvětlí, co přesně se na automatu projeví.
+      elements.machineStatusText.textContent = "EVENT " + progress; // Zobrazí číslo i krátký typ události přímo na automatu.
+      elements.machineStatus.dataset.state = "spinning"; // Zvýrazní stav automatu během ohlášení události.
+      await new Promise(function (resolve) { window.setTimeout(resolve, 850); }); // Nechá hráče přečíst popis před vizuálním efektem.
+      if (!playClassicGlitch(event.stage, event.variant, event.compound === true, true)) throw new Error("Event " + eventNumber + " se nepodařilo spustit."); // Spustí přesně popsanou poruchu bez náhodné změny.
+      await waitForShowcaseCondition(function () { return !document.body.classList.contains("classic-signal-glitch"); }, "doznění eventu " + eventNumber, event.duration + 1500); // Počká, až se efekt sám odstraní a vrátí čistý automat.
+    } // Uzavírá pevný průchod všemi klasickými eventy.
+    for (let index = 0; index < ULTIMATE_SHOWCASE_STEPS.length; index += 1) { // Provede jednotlivé výherní, proherní a hororové scénáře ve stanoveném pořadí.
       const step = ULTIMATE_SHOWCASE_STEPS[index]; // Načte právě testovanou výherní nebo proherní kombinaci.
+      if (step.horror && !state.horrorMode) { // Přepne režim teprve po dokončení všech klasických výsledků.
+        const breachNumber = String(CLASSIC_SHOWCASE_EVENTS.length + index + 1).padStart(2, "0"); // Zařadí průlom za klasické výsledky a před první hororovou scénu.
+        const breachProgress = breachNumber + " / " + showcaseTotal; // Zařadí přechod do společného pořadí celé ukázky.
+        setMessage("EVENT " + breachProgress + " · PRŮLOM DO 666 — po klasických výhrách a prohrách poslední porucha otevře hororový režim.", "spinning"); // Vysvětlí, proč se automat právě přepíná do 666.
+        elements.machineStatusText.textContent = "EVENT " + breachProgress; // Ponechá pořadí průlomu přímo na štítku automatu.
+        elements.machineStatus.dataset.state = "spinning"; // Označí probíhající přechod na stavovém štítku.
+        await new Promise(function (resolve) { window.setTimeout(resolve, 850); }); // Nechá hráče přečíst varování před posledním zábleskem.
+        startClassicHorrorBreach(true); // Použije skutečnou animaci závěrečné závady a následný přechod do 666.
+        await waitForShowcaseCondition(function () { return state.horrorMode && !document.body.classList.contains("horror-transition-in") && !document.body.classList.contains("classic-signal-glitch--breach"); }, "průlomu do režimu 666", CLASSIC_HORROR_BREACH_DURATION + HORROR_ENTER_TRANSITION_DURATION + 2000); // Počká na dohrání poslední poruchy i vstupní hororové animace.
+      } // Uzavírá přechod mezi klasickými a hororovými výsledky.
       const previousGames = state.games; // Zapamatuje počet kol před právě spouštěným scénářem.
+      const stepNumber = String(index + 1).padStart(2, "0"); // Připraví místní pořadí výsledku v seznamu scénářů.
+      const progress = String(CLASSIC_SHOWCASE_EVENTS.length + index + (step.horror ? 2 : 1)).padStart(2, "0") + " / " + showcaseTotal; // Zařadí výsledek do pořadí za eventy a případný přechod do hororu.
+      const stepCode = step.code ? "KÓD " + step.code : "PŘEDEM DANÝ VÝSLEDEK"; // Pojmenuje tajný kód nebo pevnou ukázkovou prohru.
+      setMessage("UKÁZKA " + progress + " · " + stepCode + " · " + step.description, "spinning"); // Dopředu řekne, co právě automat předvede.
+      elements.machineStatusText.textContent = "UKÁZKA " + progress; // Zobrazí stejný postup i na štítku automatu.
+      elements.machineStatus.dataset.state = step.horror ? "horror" : "spinning"; // Barevně označí režim scénáře před jeho spuštěním.
+      await new Promise(function (resolve) { window.setTimeout(resolve, 850); }); // Nechá krátký titulek přečíst před roztočením válců.
       if (step.code) dispatchShowcaseCode(step.code); // Tajné kódy ověří přes skutečný klávesový vstup.
       else await spin(step.results, true); // Dvě čisté prohry ověří stejný výpočetní a historický průchod jako tajné tahy.
       await waitForShowcaseCondition(function () { return state.games === previousGames + 1 && !state.isSpinning; }, "dokončení scénáře " + (index + 1), 12000); // Počká na zastavení válců a zápis do historie.
@@ -962,7 +1025,7 @@ async function runUltimateShowcase() { // Kód 8888 předvede všechny pevné ko
       if (state.history.length !== startingHistory + index + 1 || state.history[0].kind !== step.kind) throw new Error("Scénář " + (index + 1) + " se nesprávně zapsal do historie."); // Ověří počet záznamů i kategorii výsledku.
       if (state.horrorMode !== step.horror || state.horrorDead !== (step.kind === "horror-death")) throw new Error("Scénář " + (index + 1) + " skončil v nesprávném režimu."); // Ověří přepnutí režimu a závěrečný stav smrti.
       if (step.kind !== "horror-death") { // Během závěrečné smrti ponechá status automatu jeho vlastní animaci.
-        elements.machineStatusText.textContent = "TEST " + String(index + 1).padStart(2, "0") + " / " + ULTIMATE_SHOWCASE_STEPS.length; // Ukazuje postup bez přidání herního panelu.
+        elements.machineStatusText.textContent = "UKÁZKA " + progress; // Ponechá celkové pořadí ukázky viditelné i po běžném výsledku.
         elements.machineStatus.dataset.state = step.horror ? "horror" : "ready"; // Zachová barvu štítku podle právě aktivního režimu.
       } // Uzavírá aktualizaci postupu.
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; // Zohlední nastavení omezeného pohybu u oslav.
@@ -971,11 +1034,14 @@ async function runUltimateShowcase() { // Kód 8888 předvede všechny pevné ko
     } // Uzavírá průchod seznamem scénářů.
     if (state.games - startingGames !== ULTIMATE_SHOWCASE_STEPS.length) throw new Error("Počet odehraných kol nesouhlasí s plánem."); // Ověří souhrnné počitadlo všech scénářů.
     if (state.jackpots - startingJackpots !== 5) throw new Error("Některý z pěti plánovaných jackpotů se nezapočítal."); // Ověří klasické i hororové jackpotové statistiky.
+    setMessage("ZÁVĚR UKÁZKY · smrt je zažehnána kódem 911 a automat se vrátí do klasiky.", "spinning"); // Oznámí poslední záchrannou scénu před jejím spuštěním.
+    elements.machineStatusText.textContent = "NÁVRAT " + String(showcaseTotal).padStart(2, "0") + " / " + showcaseTotal + " · 911"; // Pojmenuje závěrečný krok i jeho pořadí na štítku automatu.
+    await new Promise(function (resolve) { window.setTimeout(resolve, 850); }); // Nechá hráče všimnout si, že následuje návrat.
     dispatchShowcaseCode("911"); // Po smrti použije stejný záchranný kód jako hráč.
     await waitForShowcaseCondition(function () { return !state.horrorMode && !state.horrorDead && !document.body.classList.contains("horror-transition-out"); }, "záchrany po smrti a návratu 911", HORROR_EXIT_TRANSITION_DURATION + 2000); // Počká na dokončení návratové animace.
     if (state.credits !== STARTING_CREDITS || document.body.classList.contains("horror-death-effect") || document.body.classList.contains("horror-dead")) throw new Error("Závěrečný návrat po smrti neobnovil čistý klasický stav."); // Ověří záchranné kredity i odstranění zbytkové červené scény.
-    setMessage("TEST 8888 HOTOV · všech 19 výsledků prošlo, smrt i návrat 911 jsou ověřené.", "ready"); // Zobrazí výsledek automatického průletu.
-    elements.machineStatusText.textContent = "TEST ÚSPĚŠNÝ"; // Ponechá na automatu viditelný stav dokončeného testu.
+    setMessage("UKÁZKA 000 HOTOVO · prošly všechny klasické eventy, výhry, prohry, kletby, smrt i návrat 911.", "ready"); // Potvrdí dokončení poruchových eventů i všech herních scén.
+    elements.machineStatusText.textContent = "UKÁZKA HOTOVÁ"; // Ponechá na automatu viditelný stav dokončené přehlídky.
     elements.machineStatus.dataset.state = "ready"; // Vrátí stavový štítek do klidného kasinového vzhledu.
   } catch (error) { // Zachytí nepovedený výsledek, časový limit nebo nesoulad historie.
     if (state.isSpinning) await waitForShowcaseCondition(function () { return !state.isSpinning; }, "bezpečného zastavení válců", 12000).catch(function () {}); // Nechá případný tah skončit před obnovou ovládání.
@@ -983,8 +1049,8 @@ async function runUltimateShowcase() { // Kód 8888 předvede všechny pevné ko
       dispatchShowcaseCode("911"); // Použije bezpečný návratový kód i při nedokončeném testu.
       await waitForShowcaseCondition(function () { return !state.horrorMode && !document.body.classList.contains("horror-transition-out"); }, "bezpečného návratu po chybě", HORROR_EXIT_TRANSITION_DURATION + 2000).catch(function () {}); // Počká na návrat, pokud se přechod podaří.
     } // Uzavírá pokus o bezpečný návrat.
-    setMessage("TEST 8888 SE ZASTAVIL · " + error.message, "warning"); // Popíše konkrétní důvod, proč kontrola nedoběhla.
-    elements.machineStatusText.textContent = "TEST PŘERUŠEN"; // Označí stav neúspěšného průletu.
+    setMessage("UKÁZKA 000 PŘERUŠENA · " + error.message, "warning"); // Popíše konkrétní důvod, proč ukázka nedoběhla.
+    elements.machineStatusText.textContent = "UKÁZKA PŘERUŠENA"; // Označí stav přerušené přehlídky.
     elements.machineStatus.dataset.state = "ready"; // Obnoví neutrální stavový štítek.
   } finally { // Vrátí hráčovu sázku a běžné ovládání po úspěchu i chybě.
     elements.bet.value = originalBet; // Obnoví sázku vybranou před testem.
@@ -1029,7 +1095,7 @@ function handleSecretCode(event) { // Rozpozná skryté číselné kódy i tajn�
     return; // Ukončí kontrolu, protože se netiskla číslice.
   } // Uzavírá kontrolu vstupu pro nečíselné klávesy.
   secretCodeBuffer = (secretCodeBuffer + event.key).slice(-4); // Připojí číslici a uchová jen poslední čtyři znaky potřebné pro kód.
-  if (target instanceof HTMLSelectElement && ["4441", "4442", "4443", "4444", "666", "6661", "6662", "6663", "6664", "6665", "6666", "6667", "6668", "6669", "911", "7771", "7772", "7773", "7774", "888", "8888"].some(function (code) { return code.startsWith(secretCodeBuffer); })) event.preventDefault(); // Při psaní části tajného čísla zabrání změně vybrané sázky.
+  if (target instanceof HTMLSelectElement && ["000", "4441", "4442", "4443", "4444", "4445", "666", "6661", "6662", "6663", "6664", "6665", "6666", "6667", "6668", "6669", "911", "7771", "7772", "7773", "7774"].some(function (code) { return code.startsWith(secretCodeBuffer); })) event.preventDefault(); // Při psaní části tajného čísla zabrání změně vybrané sázky.
   window.clearTimeout(secretCodeTimer); // Zruší předchozí odpočet, protože byla stisknuta další číslice.
   secretCodeTimer = window.setTimeout(function () { // Naplánuje zapomenutí kódu, pokud hráč včas nedokončí zadávání.
     const shouldEnterHorror = secretCodeBuffer === "666" && !state.horrorMode; // Ověří, zda samotné 666 nebylo dokončeno bez další číslice.
@@ -1045,12 +1111,12 @@ function handleSecretCode(event) { // Rozpozná skryté číselné kódy i tajn�
     leaveHorrorMode(); // Vrátí stránku do běžného režimu a případně zachrání zůstatek po smrti.
     return; // Ukončí kontrolu po návratu z hororu.
   } // Uzavírá větev kódu 911.
-  if (secretCodeBuffer === "8888") { // Rozpozná skrytý úplný test obou režimů.
+  if (secretCodeBuffer === "000") { // Rozpozná jediný univerzální kód pro celou komentovanou ukázku.
     secretCodeBuffer = ""; // Vymaže testovací kód před začátkem automatické sekvence.
     window.clearTimeout(secretCodeTimer); // Zastaví časovač již dokončeného kódu.
-    runUltimateShowcase(); // Spustí klasické výsledky, všechny hororové kombinace, smrt a návrat přes 911.
+    runUltimateShowcase(); // Spustí popsané výhry, prohry, kletby, smrt a návrat přes 911.
     return; // Ukončí zpracování dokončeného testovacího kódu.
-  } // Uzavírá větev kódu 8888.
+  } // Uzavírá větev univerzálního kódu 000.
   if (CLASSIC_EVENT_CODES[secretCodeBuffer] || secretCodeBuffer === "4444") { // Rozpozná kódy pro ruční přehrání událostí nebo závěrečný přechod.
     const eventCode = secretCodeBuffer; // Zapamatuje úplný kód před vymazáním vstupní sekvence.
     secretCodeBuffer = ""; // Vymaže kód, aby se událost nespustila opakovaně bez nového zadání.
