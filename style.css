@@ -1635,11 +1635,11 @@ font: 900 clamp(70px, 16vmin, 180px)/1 var(--serif); /* Přizpůsobí obří č�
 letter-spacing: .12em; /* Oddálí číslice jako obřadní znak. */
 text-indent: .12em; /* Opticky vycentruje číslice s mezerami. */
 text-shadow: 0 0 32px rgba(202, 23, 63, .4); /* Přidá číslicím mlhavou krvavou záři. */
-animation: horrorSigilTurn 8s linear infinite; /* Otáčí pečetí pod nadpisem po celou oslavu. */
+animation: horrorSigilTurn 8.8s cubic-bezier(.2,.72,.25,1) both; /* Jednou protočí pečeť a nechá ji plynule zmizet s koncem oslavy. */
 } /* Uzavírá obří pečeť hororového jackpotu. */
 .win-fx--horror-jackpot::before { /* Vymění zlatý výherní záblesk za temný rituální výbuch. */
 background: radial-gradient(ellipse at center, rgba(65, 174, 143, .3), rgba(120, 9, 37, .38) 32%, rgba(7, 5, 10, .82) 70%, #020204 100%); /* Vrství přízračně zelené světlo, krev a černé okraje. */
-animation: horrorJackpotPulse 1.1s steps(2, end) 3 both; /* Nechá světlo udeřit ve třech přerušovaných pulzech. */
+animation: horrorJackpotPulse 8.8s ease-in-out both; /* Provede několik výbojů a v závěru plynule rozpustí krvavou clonu. */
 } /* Uzavírá temný záblesk výhry. */
 .win-fx--horror-jackpot .win-fx-rays { /* Změní běžné paprsky na ostré červenozelené runové výboje. */
 background: repeating-conic-gradient(from -8deg, rgba(229, 52, 88, .3) 0deg 2deg, transparent 2deg 10deg), repeating-conic-gradient(from 2deg, rgba(93, 208, 171, .2) 0deg 1deg, transparent 1deg 21deg); /* Promíchá krvavé a přízračné výseče. */
@@ -1681,16 +1681,23 @@ text-shadow: 0 0 12px rgba(78, 221, 173, .42); /* Nechá hodnotu zářit jako ot
 100% { opacity: .08; transform: translate3d(var(--coin-drift), 112vh, 0) rotate(620deg) scale(.68); } /* Odnese runu pod spodní okraj obrazovky. */
 } /* Uzavírá pád runových střepů. */
 @keyframes horrorSigilTurn { /* Roztočí kruh a střídavě zviditelní jeho pečeť. */
-0% { opacity: .38; transform: rotate(-16deg) scale(.82); } /* Odkryje pečeť jako slabou stopu. */
-50% { opacity: .82; transform: rotate(164deg) scale(1); } /* Nechá rituální kruh dosáhnout plného průměru. */
-100% { opacity: .42; transform: rotate(344deg) scale(.9); } /* Vrátí jej do mírně zmenšené polohy. */
+0% { opacity: 0; transform: rotate(-28deg) scale(.72); } /* Začne skrytým kruhem, který se teprve vynořuje do scény. */
+12% { opacity: .58; transform: rotate(14deg) scale(.92); } /* Odkryje pečeť jako slabou stopu. */
+48% { opacity: .86; transform: rotate(168deg) scale(1); } /* Nechá rituální kruh dosáhnout plného jasu a průměru. */
+72% { opacity: .68; transform: rotate(266deg) scale(.96); } /* Zpomalí rotaci a stáhne světlo před závěrem. */
+88% { opacity: .28; transform: rotate(330deg) scale(1.06); } /* Nechá číslo 666 rozpadat se do tmavých úlomků. */
+100% { opacity: 0; transform: rotate(388deg) scale(1.18); } /* Smaže kruh přesně při doznění jackpotové scény. */
 } /* Uzavírá rotaci pečeti. */
 @keyframes horrorJackpotPulse { /* Přeruší temnou výherní clonu prudkými světelnými údery. */
-0%, 100% { opacity: .62; filter: brightness(.62); } /* Začne i skončí v husté tmě. */
-18% { opacity: 1; filter: brightness(1.8); } /* Rozsvítí pečeť ostře zeleným a krvavým světlem. */
-36% { opacity: .34; filter: brightness(.48); } /* Nechá ji na okamžik zhasnout. */
-58% { opacity: .94; filter: brightness(1.4); } /* Udeří druhým světelným výbojem. */
-77% { opacity: .42; filter: brightness(.56); } /* Přeruší oslavu krátkým výpadkem. */
+0% { opacity: 0; filter: brightness(.5); } /* Začne bez červeného závoje, aby se nic neobjevilo skokem. */
+7% { opacity: .72; filter: brightness(1.45); } /* První prudký výboj otevře temnou výherní clonu. */
+17% { opacity: .3; filter: brightness(.56); } /* Nechá světlo na okamžik ustoupit do černé. */
+29% { opacity: .94; filter: brightness(1.75); } /* Druhý výboj udeří zelenou a krvavou září. */
+43% { opacity: .4; filter: brightness(.62); } /* Přeruší oslavu krátkým výpadkem proudu. */
+57% { opacity: .82; filter: brightness(1.38); } /* Vrátí světlo na vrcholu animace pečeti. */
+71% { opacity: .52; filter: brightness(.8); } /* Začne klidnější závěrečná fáze jackpotu. */
+84% { opacity: .24; filter: brightness(.62); } /* Rozpustí většinu krvavé mlhy ještě před koncem textu. */
+100% { opacity: 0; filter: brightness(.42); } /* Dokončí plynulé zhasnutí bez pozdějšího skoku. */
 } /* Uzavírá přerušované světlo jackpotu. */
 @keyframes nightmareTitlePulse { /* Rozkmitá nápis jackpotu mezi studeným světlem a temnotou. */
 from { transform: scale(.96); filter: brightness(.78); } /* Začne staženým a utlumeným nápisem. */
@@ -1931,7 +1938,7 @@ animation: demonEmberFall var(--coin-duration) cubic-bezier(.18,.45,.5,.92) var(
 } /* Uzavírá padající démonické jiskry. */
 .win-fx--demon-jackpot.show::before { /* Otevře pod tváří portál z temně rudého ohně. */
 background: radial-gradient(ellipse at 50% 48%, rgba(255, 101, 30, .45), rgba(190, 11, 35, .55) 18%, rgba(55, 3, 15, .86) 43%, rgba(3, 2, 5, .98) 78%), radial-gradient(circle at 50% 48%, rgba(255, 230, 178, .24), transparent 16%); /* Vystřelí žhavé jádro z černého okraje obrazovky. */
-animation: demonInferno 1.35s steps(1, end) 7 both; /* Udeří sedmi pomalými záblesky, které doprovodí probuzení. */
+animation: demonInferno 13.6s cubic-bezier(.2,.72,.25,1) both; /* Několikrát vzplane a v poslední části plynule nechá rudou mlhu vyhasnout. */
 } /* Uzavírá pekelnou světelnou clonu. */
 .win-fx--demon-jackpot::after { /* Rozběhne od středu obrazovky několik rudých tlakových vln. */
 content: ""; /* Připraví neviditelnou vrstvu pro kruhové výboje. */
@@ -1946,7 +1953,7 @@ animation: demonShockwave 2.6s cubic-bezier(.1,.7,.22,1) 4 both; /* Vysílá čt
 z-index: 1; /* Udrží paprsky za červeným démonem. */
 background: repeating-conic-gradient(from 0deg, rgba(255, 90, 30, .34) 0deg 2deg, transparent 2deg 9deg), repeating-conic-gradient(from 11deg, rgba(204, 13, 48, .34) 0deg 1deg, transparent 1deg 15deg); /* Proplete oranžové plameny s krvavými záblesky. */
 filter: drop-shadow(0 0 35px rgba(235, 19, 43, .8)); /* Rozmaže paprsky do obrovské záře. */
-animation: demonRays 13s cubic-bezier(.15,.75,.28,1) both; /* Roztočí plamennou pečeť a nechá ji pomalu dohasnout. */
+animation: demonRays 13.6s cubic-bezier(.15,.75,.28,1) both; /* Roztočí plamennou pečeť a sladí její dohasnutí s ostatními vrstvami. */
 } /* Uzavírá ohnivé paprsky démonického jackpotu. */
 .win-fx--demon-jackpot .win-fx-sigil { /* Změní 666 na rozžhavený kruh před otevřeným portálem. */
 z-index: 2; /* Nechá číslo přes tvář, ale pod hlavním titulkem. */
@@ -1955,7 +1962,7 @@ border-color: rgba(255, 98, 63, .78); /* Přepálí obruč do jasné krvavě ora
 background: repeating-conic-gradient(from 9deg, rgba(255, 78, 31, .3) 0deg 1deg, transparent 1deg 12deg), radial-gradient(circle, transparent 0 45%, rgba(8, 2, 7, .2) 46% 48%, rgba(255, 48, 36, .37) 49% 50%, transparent 51%); /* Přidá po obvodu několik žhnoucích zubů. */
 color: rgba(255, 224, 202, .34); /* Nechá tři šestky prosvítat za démonickou tváří. */
 text-shadow: 0 0 42px rgba(255, 43, 31, .8); /* Rozlije červené světlo do okraje portálu. */
-animation: demonSigilBreak 13.4s cubic-bezier(.16,.76,.23,1) both; /* Nechá pečeť prasknout, roztříštit se a zmizet. */
+animation: demonSigilBreak 13.6s cubic-bezier(.16,.76,.23,1) both; /* Nechá pečeť prasknout a zmizet současně s portálem. */
 } /* Uzavírá rozpadající se číslo 666. */
 .win-fx--demon-jackpot .win-fx-demon { /* Vynoří z portálu velkou démonickou tvář podle jackpotového symbolu. */
 position: absolute; /* Vycentruje tvář za text a částky výhry. */
@@ -1970,7 +1977,7 @@ filter: drop-shadow(0 0 18px #ff341f) drop-shadow(0 0 48px rgba(218, 5, 40, .92)
 transform: translate(-50%, -50%) scale(.04) rotate(-24deg); /* Začne jako malý démon hluboko za obrazem. */
 } /* Uzavírá umístění červené démonické tváře. */
 .win-fx--demon-jackpot.show .win-fx-demon { /* Provede vynoření tváře přesně v okamžiku otevření brány. */
-animation: demonAwakening 13.2s cubic-bezier(.12,.88,.22,1) both; /* Nechá démona vyskočit, nadechnout se a pomalu zmizet. */
+animation: demonAwakening 13.6s cubic-bezier(.12,.88,.22,1) both; /* Nechá démona vyskočit a dohasnout společně s posledním zábleskem. */
 } /* Uzavírá vstup démona do výherní animace. */
 .win-fx--demon-jackpot .win-fx-demon svg { /* Roztáhne vektorový obličej do plného kruhu červené pečeti. */
 width: 100%; /* Zabere připravenou šířku portálu. */
@@ -1981,7 +1988,7 @@ overflow: visible; /* Nepořeže rohy a záři démonických rohů. */
 z-index: 5; /* Udrží jackpotový nápis čitelný nad tváří i jiskrami. */
 } /* Uzavírá pořadí hlavního výherního nápisu. */
 .win-fx--demon-jackpot.show .win-fx-center { /* Změní krátký banner na dlouhé nástupní finále. */
-animation: demonBanner 12.8s cubic-bezier(.16,.82,.22,1) both; /* Nechá titulek dopadnout v rytmu tří silných záblesků. */
+animation: demonBanner 13.6s cubic-bezier(.16,.82,.22,1) both; /* Nechá titulek dopadnout a vyhasnout přesně s celou démonickou scénou. */
 } /* Uzavírá dlouhý výherní banner. */
 .win-fx--demon-jackpot .win-fx-center > strong { /* Vykřikne probuzení démona jasným kostěným nápisem. */
 color: #fff4e8; /* Zajistí silný kontrast s tváří a krvavou pečetí. */
@@ -2004,18 +2011,22 @@ z-index: 4; /* Umožní jiskrám prolétat obrazem bez zakrytí výplaty. */
 body.horror-mode.horror-demon-jackpot .machine { /* Nechá fyzický automat odpovědět na probuzení mohutným chvěním. */
 transform-origin: 50% 50%; /* Rozechvěje kabinet kolem jeho středu. */
 animation: demonCabinetRumble .72s steps(2, end) 9; /* Rozvibruje skříň v devíti prudkých nárazech. */
-filter: drop-shadow(0 0 26px rgba(216, 12, 39, .84)); /* Přidá kolem stroje krvavou záři. */
 } /* Uzavírá třesení kabinetu při probuzení démona. */
 body.horror-mode.horror-demon-jackpot .machine-lower-panel { /* Rozsvítí odkrytá ozubená kola, jako by se portál napájel ze stroje. */
 animation: demonCoreFlare .9s steps(2, end) 7; /* Nechá spodní rozbitou dutinu v sedmi pulzech vzplanout. */
 } /* Uzavírá napájení démonického jádra. */
 @keyframes demonInferno { /* Přeruší černé pozadí a několikrát rozsvítí pekelný kruh. */
-0%, 100% { opacity: .58; filter: brightness(.72); } /* Ponechá scénu mezi údery hluboko v temnotě. */
-14% { opacity: 1; filter: brightness(1.9); } /* Zapálí portál nejsilnějším prvním zábleskem. */
-32% { opacity: .28; filter: brightness(.42); } /* Nechá démona na okamžik zmizet v černém výpadku. */
-51% { opacity: .96; filter: brightness(1.6); } /* Vrátí obraz v druhém krvavém úderu. */
-72% { opacity: .4; filter: brightness(.56); } /* Přeruší světlo před posledním výbuchem. */
-88% { opacity: 1; filter: brightness(2.1); } /* Uzavře nástup třetím oslnivým úderem. */
+0% { opacity: 0; filter: brightness(.55); } /* Začne v temnotě bez přetrvávající červené vrstvy. */
+5% { opacity: .9; filter: brightness(1.8); } /* Zapálí portál prvním prudkým úderem. */
+12% { opacity: .26; filter: brightness(.48); } /* Nechá démona zmizet v krátkém výpadku. */
+19% { opacity: 1; filter: brightness(2); } /* Vrátí obraz v oslnivém krvavém záblesku. */
+27% { opacity: .38; filter: brightness(.6); } /* Stáhne světlo před dalším úderem. */
+36% { opacity: .92; filter: brightness(1.65); } /* Rozsvítí bránu při vynoření démona. */
+48% { opacity: .5; filter: brightness(.82); } /* Nechá portál pulzovat pod výherním nápisem. */
+61% { opacity: .78; filter: brightness(1.24); } /* Přidá poslední plnou vlnu červeného světla. */
+74% { opacity: .44; filter: brightness(.76); } /* Začne pozvolna zavírat portál. */
+86% { opacity: .18; filter: brightness(.58); } /* Rozptýlí mlhu ještě během poslední části titulku. */
+100% { opacity: 0; filter: brightness(.42); } /* Úplně odstraní rudý závoj při konci démonické animace. */
 } /* Uzavírá sérii přerušovaných světelných výbuchů. */
 @keyframes demonShockwave { /* Rozšiřuje kruhovou vlnu od středu portálu k okrajům obrazovky. */
 0% { opacity: 0; transform: scale(.1) rotate(-18deg); } /* Začne jako sevřená pečeť pod démonem. */
@@ -2063,10 +2074,10 @@ to { transform: scale(1.08); filter: brightness(1.55); } /* Zvětší text a pru
 100% { opacity: 0; transform: translate3d(var(--coin-drift), 116vh, 0) rotate(720deg) scale(.12); } /* Nechá uhlík dohořet pod spodním okrajem záběru. */
 } /* Uzavírá déšť žhavých démonických úlomků. */
 @keyframes demonCabinetRumble { /* Rozklepe automat přesně v rytmu probuzení démonické výhry. */
-0%, 100% { transform: translate(0, 0) rotate(0); filter: drop-shadow(0 0 12px rgba(125, 8, 29, .42)); } /* Vrátí kabinet na místo mezi nárazy. */
+0%, 100% { transform: translate(0, 0) rotate(0); filter: none; } /* Vrátí kabinet na místo a odstraní z něj červený svit. */
 15% { transform: translate(-5px, 2px) rotate(-.9deg); filter: drop-shadow(0 0 28px rgba(244, 26, 44, .94)); } /* Udeří skříní doleva při otevření brány. */
 32% { transform: translate(6px, -2px) rotate(1.1deg); filter: drop-shadow(0 0 40px rgba(255, 95, 32, .92)); } /* Odrazí automat doprava v oranžovém záblesku. */
-58% { transform: translate(-3px, 3px) rotate(-.5deg); filter: drop-shadow(0 0 30px rgba(202, 8, 44, .86)); } /* Nechá skříň doznít v krvavém svitu. */
+58% { transform: translate(-3px, 3px) rotate(-.5deg); filter: drop-shadow(0 0 22px rgba(202, 8, 44, .62)); } /* Nechá skříň doznít ve slabším krvavém svitu. */
 } /* Uzavírá chvění stroje při démonickém jackpotu. */
 @keyframes demonCoreFlare { /* Napájí ozubené jádro krátkým světelným výbojem zevnitř automatu. */
 0%, 100% { filter: brightness(.78) saturate(.9); } /* Ztlumí zuby kol mezi výboji. */
@@ -2338,3 +2349,67 @@ body.classic-signal-glitch--breach .machine-status { animation: classicSignalBre
 @media (prefers-reduced-motion: reduce) { /* Omezí i nové stupňované poruchy pro uživatele citlivé na pohyb. */
 body.classic-signal-glitch--reel-skip .reel-frame, body.classic-signal-glitch--split .reel-frame, body.classic-signal-glitch--scan .machine-decoration strong, body.classic-signal-glitch--echo .machine-decoration strong, body.classic-signal-glitch--breach .machine-stage, body.classic-signal-glitch--breach .machine, body.classic-signal-glitch--breach .machine::after, body.classic-signal-glitch--breach .machine-status { animation: none !important; } /* Zastaví cuknutí, rozklad i opakované blikání. */
 } /* Uzavírá přístupnostní pravidla stupňovaných poruch. */
+body.classic-signal-glitch--lever-shadow .lever { animation: classicSignalLever .78s steps(2, end) both; filter: drop-shadow(0 0 12px rgba(110, 241, 205, .62)); } /* Na zlomek sekundy naznačí, jako by pákou pohnul někdo neviditelný. */
+body.classic-signal-glitch--lamp-flicker .top-light, body.classic-signal-glitch--lamp-flicker .lower-footer-lamp { animation: classicSignalLamp .78s steps(2, end) both; } /* Rozbliká horní i spodní kontrolku v nesouhlasném rytmu. */
+body.classic-signal-glitch--reel-ghost .reel-window:nth-child(2)::after { content: "6"; display: grid; place-items: center; border: 0; background: radial-gradient(circle, rgba(77, 223, 193, .18), rgba(9, 12, 17, .22)); color: rgba(164, 255, 229, .62); font: 900 clamp(48px, 8vw, 82px)/1 var(--serif); text-shadow: 0 0 18px rgba(63, 226, 193, .9), 3px 0 rgba(225, 48, 79, .68); opacity: 0; animation: classicSignalReelGhost 1.1s steps(2, end) both; } /* Na okamžik promítne šestku přes symbol prostředního válce bez změny výsledku. */
+body.classic-signal-glitch--signal-message .machine::after { content: "SIGNÁL?"; bottom: 21%; font: 900 clamp(10px, 1.8vw, 16px)/1 var(--sans); letter-spacing: .32em; text-indent: .32em; } /* Vymění číslice za nejasný útržek ztraceného hlášení. */
+body.classic-signal-glitch--blackout .machine-body { animation: classicSignalBlackout 1.5s steps(2, end) both; } /* Na okamžik pohltí čelní panel a nechá válce znovu naskočit. */
+body.classic-signal-glitch--phantom-message .machine::after { content: "NEJSI TU SÁM"; bottom: 21%; color: rgba(220, 235, 224, .5); font: 900 clamp(9px, 1.5vw, 14px)/1 var(--sans); letter-spacing: .25em; text-indent: .25em; text-shadow: 0 0 10px rgba(107, 222, 193, .8), 2px 0 rgba(220, 39, 69, .68); animation: classicPhantomMessage 1.5s steps(2, end) both; } /* Nechá na starém čele automatu problesknout cizí větu. */
+body.classic-signal-glitch--cabinet-shift .machine-stage { animation: classicSignalCabinetShift 1.5s steps(2, end) both; } /* Posune celý stroj i páku, jako by se kabina na okamžik pohnula sama. */
+body.classic-signal-stage-4 .machine, body.classic-signal-stage-4 .machine::after { animation-duration: 1.9s; } /* V posledním stupni prodlouží záblesky a nechá je častěji prorážet. */
+body.classic-signal-stage-4 .machine::after { color: rgba(225, 244, 232, .56); text-shadow: -4px 0 rgba(95, 255, 218, .84), 4px 0 rgba(240, 45, 76, .86), 0 0 25px rgba(88, 230, 194, .8); } /* Zesílí přízračný znak těsně před úplným přepnutím režimu. */
+body.classic-signal-glitch--compound .machine-status { animation: classicSignalLamp 1.9s steps(2, end) both; color: #e4fff4; border-color: rgba(100, 238, 203, .62); } /* Při souběžné poruše rozbliká i stav automatu. */
+body.classic-signal-glitch--compound .top-light, body.classic-signal-glitch--compound .lower-footer-lamp { animation: classicSignalLamp 1.9s steps(2, end) both; } /* Přidá druhou světelnou poruchu nezávisle na hlavním efektu. */
+body.classic-signal-glitch--compound .lever { animation: classicSignalLever 1.9s steps(2, end) both; filter: drop-shadow(0 0 14px rgba(110, 241, 205, .72)); } /* Přidá krátký pohyb páky do nejsilnějších souběžných událostí. */
+body.classic-signal-glitch--compound .lower-emblem-number strong { animation: classicSignalDigitEcho 1.9s steps(2, end) both; } /* Nechá staré kasino číslo na spodním medailonu zdvojit. */
+@keyframes classicSignalLever { /* Nechá páku drobně cuknout a ihned ji vrátí do původní polohy. */
+0%, 100% { transform: perspective(260px) rotateX(0) translateX(0); } /* Zachová běžnou přední polohu páky. */
+25% { transform: perspective(260px) rotateX(-8deg) translateX(-2px); } /* Naznačí krátké zatažení bez spuštění hry. */
+42% { transform: perspective(260px) rotateX(3deg) translateX(2px); } /* Odskočí zpět přes střed jako uvolněný mechanismus. */
+59% { transform: perspective(260px) rotateX(-3deg) translateX(-1px); } /* Přidá poslední slabý záchvěv. */
+76% { transform: perspective(260px) rotateX(0) translateX(0); } /* Usadí páku zpět do klidu. */
+} /* Uzavírá krátké samovolné cuknutí páky. */
+@keyframes classicSignalLamp { /* Rozsvěcí kontrolku v nepravidelných studených pulzech. */
+0%, 100% { opacity: .4; filter: saturate(.6); } /* Ztlumí světlo před událostí a po jejím skončení. */
+18% { opacity: 1; filter: hue-rotate(95deg) brightness(1.7); } /* Překlopí první záblesk do přízračné tyrkysové. */
+31% { opacity: .16; filter: brightness(.45); } /* Na chvíli světlo skoro uhasí. */
+52% { opacity: .9; filter: hue-rotate(-65deg) brightness(1.45); } /* Rozsvítí druhý výboj v krátkém červeném tónu. */
+66% { opacity: .25; filter: brightness(.6); } /* Nechá kontrolku znovu spadnout do tmy. */
+82% { opacity: .8; filter: hue-rotate(75deg) brightness(1.4); } /* Přidá poslední jemný záblesk. */
+} /* Uzavírá nepravidelné blikání světel. */
+@keyframes classicSignalReelGhost { /* Nechá cizí šestku objevit se jen na prostředním válci a zase zmizet. */
+0%, 100% { opacity: 0; transform: scale(.72) translateY(4px); } /* Skryje přízrak před poruchou a po ní. */
+24% { opacity: .1; transform: scale(.95) translateY(0); } /* Vykreslí první slabý stín šestky. */
+36% { opacity: .68; transform: scale(1.04) translateY(-1px); } /* Ukáže jasnější, ale stále průsvitný symbol. */
+47% { opacity: .18; transform: scale(.98) translateY(1px); } /* Nechá obraz přeskočit a zeslábnout. */
+61% { opacity: .54; transform: scale(1) translateY(0); } /* Vrátí šestku ještě v jednom krátkém výboji. */
+75% { opacity: .08; transform: scale(.94) translateY(-1px); } /* Nechá ji rozpadnout zpět do původního symbolu. */
+} /* Uzavírá krátký duchovní obraz na válci. */
+@keyframes classicSignalBlackout { /* Zhasne kasinový panel ve třech krátkých nepravidelných záškubech. */
+0%, 100% { opacity: 1; filter: none; } /* Začne i skončí v běžném světle. */
+18% { opacity: .38; filter: brightness(.24) saturate(.45); } /* Stáhne osvětlení panelu téměř do tmy. */
+28% { opacity: .96; filter: brightness(1.12); } /* Nechá červenou kabinu prudce naskočit. */
+43% { opacity: .52; filter: brightness(.38) hue-rotate(70deg); } /* Přidá druhý studený výpadek. */
+55% { opacity: 1; filter: none; } /* Obnoví původní světlo mezi záblesky. */
+71% { opacity: .28; filter: brightness(.2) saturate(.35); } /* Na okamžik zhasne panel naposledy. */
+84% { opacity: .9; filter: brightness(1.08); } /* Nechá světlo znovu přiskočit před koncem. */
+} /* Uzavírá krátký výpadek osvětlení. */
+@keyframes classicPhantomMessage { /* Nechá cizí slova přicházet jako nestabilní obraz na starém displeji. */
+0%, 100% { opacity: 0; transform: translateX(-50%) skewX(0); } /* Skryje text na začátku i po skončení události. */
+18% { opacity: .16; transform: translateX(calc(-50% - 3px)) skewX(-8deg); } /* Ukáže první šikmou stopu písmen. */
+31% { opacity: .62; transform: translateX(calc(-50% + 2px)) skewX(5deg); } /* Zesílí hlášení do čitelného, ale krátkého záblesku. */
+44% { opacity: .12; transform: translateX(-50%) skewX(0); } /* Přeruší větu výpadkem signálu. */
+58% { opacity: .56; transform: translateX(calc(-50% - 1px)) skewX(-3deg); } /* Nechá ji ještě jednou prosvitnout. */
+73% { opacity: .08; transform: translateX(calc(-50% + 1px)) skewX(2deg); } /* Rozpustí slova do posledního šumu. */
+} /* Uzavírá cizí hlášení na spodním panelu. */
+@keyframes classicSignalCabinetShift { /* Posune kasino automat o pár pixelů, jako by se pohnul zevnitř. */
+0%, 100% { transform: translate(0, 0) rotate(0); } /* Nechá stroj stát v jeho běžné poloze. */
+15% { transform: translate(-3px, 1px) rotate(-.35deg); } /* Vychýlí jej krátce doleva. */
+28% { transform: translate(3px, -1px) rotate(.3deg); } /* Přesune tíhu skříně na druhou stranu. */
+43% { transform: translate(-2px, 0) rotate(-.2deg); } /* Přidá menší záchvěv. */
+61% { transform: translate(2px, 1px) rotate(.2deg); } /* Vrátí stroj proti původnímu směru. */
+78% { transform: translate(0, 0) rotate(0); } /* Nechá kabinu před koncem ustálit. */
+} /* Uzavírá samovolný pohyb automatu. */
+@media (prefers-reduced-motion: reduce) { /* Zastaví i nové varianty pohybu při zapnutém omezení animací. */
+body.classic-signal-glitch--lever-shadow .lever, body.classic-signal-glitch--lamp-flicker .top-light, body.classic-signal-glitch--lamp-flicker .lower-footer-lamp, body.classic-signal-glitch--reel-ghost .reel-window:nth-child(2)::after, body.classic-signal-glitch--blackout .machine-body, body.classic-signal-glitch--phantom-message .machine::after, body.classic-signal-glitch--cabinet-shift .machine-stage, body.classic-signal-glitch--compound .machine-status, body.classic-signal-glitch--compound .top-light, body.classic-signal-glitch--compound .lower-footer-lamp, body.classic-signal-glitch--compound .lever, body.classic-signal-glitch--compound .lower-emblem-number strong { animation: none !important; } /* Vypne cukání, blikání a zhasínání v nových eventech. */
+} /* Uzavírá přístupnostní omezení všech poruch. */
