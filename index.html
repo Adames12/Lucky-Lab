@@ -1,0 +1,542 @@
+<!doctype html> <!-- Určuje standard HTML5 pro vykreslení dokumentu. -->
+<html lang="cs"> <!-- Kořen stránky a deklarace jazyka. -->
+<head> <!-- Metadata a odkazy na soubory stránky. -->
+<meta charset="UTF-8" /> <!-- Nastavuje UTF-8, aby se správně zobrazovala čeština a diakritika. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Přizpůsobí šířku stránky obrazovce telefonu a nastaví výchozí měřítko. -->
+<meta name="theme-color" content="#090a09" /> <!-- Nastaví barvu adresního řádku v prohlížečích, které ji podporují. -->
+<meta name="description" content="LUCKY//LAB — elegantní virtuální automat inspirovaný zlatou érou Las Vegas." /> <!-- Popis stránky pro náhledy a výsledky vyhledávání. -->
+<title>LUCKY//LAB — Vegas po setmění</title> <!-- Název stránky zobrazený na kartě prohlížeče. -->
+<link rel="stylesheet" href="style.css" /> <!-- Načte soubor CSS. -->
+</head> <!-- Uzavírá element <head>. -->
+<body> <!-- Viditelný obsah stránky. -->
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"> <!-- Vektorová kresba. -->
+<defs> <!-- Skryté znovupoužitelné definice SVG. -->
+<linearGradient id="fruit-ruby" x1="0" y1="0" x2="1" y2="1"> <!-- Definuje barevný přechod SVG fruit-ruby. -->
+<stop offset="0" stop-color="#ff8a7e" /> <!-- Určuje barvu na pozici v přechodu fruit-ruby. -->
+<stop offset=".28" stop-color="#ed3546" /> <!-- Určuje barvu na pozici v přechodu fruit-ruby. -->
+<stop offset=".72" stop-color="#c51d36" /> <!-- Určuje barvu na pozici v přechodu fruit-ruby. -->
+<stop offset="1" stop-color="#7d1127" /> <!-- Určuje barvu na pozici v přechodu fruit-ruby. -->
+</linearGradient> <!-- Uzavírá element <linearGradient>. -->
+<linearGradient id="slot-red" x1="0" y1="0" x2="0" y2="1"> <!-- Definuje barevný přechod SVG slot-red. -->
+<stop offset="0" stop-color="#ff7b78" /> <!-- Určuje barvu na pozici v přechodu slot-red. -->
+<stop offset=".18" stop-color="#e63a46" /> <!-- Určuje barvu na pozici v přechodu slot-red. -->
+<stop offset=".55" stop-color="#bd182d" /> <!-- Určuje barvu na pozici v přechodu slot-red. -->
+<stop offset="1" stop-color="#7c1020" /> <!-- Určuje barvu na pozici v přechodu slot-red. -->
+</linearGradient> <!-- Uzavírá element <linearGradient>. -->
+<linearGradient id="slot-gold" x1="0" y1="0" x2="1" y2="1"> <!-- Definuje barevný přechod SVG slot-gold. -->
+<stop offset="0" stop-color="#fff0ad" /> <!-- Určuje barvu na pozici v přechodu slot-gold. -->
+<stop offset=".28" stop-color="#f8cc62" /> <!-- Určuje barvu na pozici v přechodu slot-gold. -->
+<stop offset=".62" stop-color="#d99a2d" /> <!-- Určuje barvu na pozici v přechodu slot-gold. -->
+<stop offset="1" stop-color="#98611e" /> <!-- Určuje barvu na pozici v přechodu slot-gold. -->
+</linearGradient> <!-- Uzavírá element <linearGradient>. -->
+<linearGradient id="slot-blue" x1="0" y1="0" x2="1" y2="1"> <!-- Definuje barevný přechod SVG slot-blue. -->
+<stop offset="0" stop-color="#e6ffff" /> <!-- Určuje barvu na pozici v přechodu slot-blue. -->
+<stop offset=".25" stop-color="#83efff" /> <!-- Určuje barvu na pozici v přechodu slot-blue. -->
+<stop offset=".65" stop-color="#27b6e8" /> <!-- Určuje barvu na pozici v přechodu slot-blue. -->
+<stop offset="1" stop-color="#17629c" /> <!-- Určuje barvu na pozici v přechodu slot-blue. -->
+</linearGradient> <!-- Uzavírá element <linearGradient>. -->
+<linearGradient id="slot-leaf" x1="0" y1="0" x2="1" y2="1"> <!-- Definuje barevný přechod SVG slot-leaf. -->
+<stop offset="0" stop-color="#a5dc79" /> <!-- Určuje barvu na pozici v přechodu slot-leaf. -->
+<stop offset=".55" stop-color="#56a746" /> <!-- Určuje barvu na pozici v přechodu slot-leaf. -->
+<stop offset="1" stop-color="#28713b" /> <!-- Určuje barvu na pozici v přechodu slot-leaf. -->
+</linearGradient> <!-- Uzavírá element <linearGradient>. -->
+<linearGradient id="slot-clover" x1="0" y1="0" x2="1" y2="1"> <!-- Definuje barevný přechod SVG slot-clover. -->
+<stop offset="0" stop-color="#a8ec58" /> <!-- Určuje barvu na pozici v přechodu slot-clover. -->
+<stop offset=".42" stop-color="#70cc37" /> <!-- Určuje barvu na pozici v přechodu slot-clover. -->
+<stop offset=".78" stop-color="#49ad2f" /> <!-- Určuje barvu na pozici v přechodu slot-clover. -->
+<stop offset="1" stop-color="#258132" /> <!-- Určuje barvu na pozici v přechodu slot-clover. -->
+</linearGradient> <!-- Uzavírá element <linearGradient>. -->
+<linearGradient id="slot-clover-stem" x1="0" y1="0" x2="1" y2="1"> <!-- Definuje barevný přechod SVG slot-clover-stem. -->
+<stop offset="0" stop-color="#8bd83a" /> <!-- Určuje barvu na pozici v přechodu slot-clover-stem. -->
+<stop offset="1" stop-color="#257b28" /> <!-- Určuje barvu na pozici v přechodu slot-clover-stem. -->
+</linearGradient> <!-- Uzavírá element <linearGradient>. -->
+</defs> <!-- Uzavírá element <defs>. -->
+
+<symbol id="skull" viewBox="0 0 100 100"> <!-- Strašidelná vektorová ikona lebky s tmavými očními důlky. -->
+<circle cx="50" cy="50" r="44" fill="#4b1525" opacity=".3" /> <!-- Vytváří za lebkou slabou vínovou záři. -->
+<path d="M50 12 C31 12 20 27 20 46 C20 59 26 67 35 72 V83 Q35 89 42 89 H58 Q65 89 65 83 V72 C74 67 80 59 80 46 C80 27 69 12 50 12Z" fill="#d8d2c2" stroke="#71565a" stroke-width="4" stroke-linejoin="round" /> <!-- Kreslí obrys lebky, čelist a spodní zuby. -->
+<path d="M30 45 C30 36 41 34 45 42 L42 53 Q37 57 32 53Z M55 42 C59 34 70 36 70 45 L68 53 Q63 57 58 53Z" fill="#24141b" /> <!-- Vykreslí dva hluboké černé oční důlky. -->
+<path d="M50 52 L44 64 H56Z" fill="#3a1e28" /> <!-- Nakreslí tmavý trojúhelníkový nosní otvor. -->
+<path d="M40 75 V86 M47 75 V88 M54 75 V88 M61 75 V86" stroke="#574047" stroke-width="2" /> <!-- Oddělí zuby ve spodní čelisti lebky. -->
+</symbol> <!-- Uzavírá symbol lebky. -->
+<symbol id="ghost" viewBox="0 0 100 100"> <!-- Strašidelná vektorová ikona ducha se světélkujícíma očima. -->
+<path d="M50 12 C31 12 20 28 20 48 V84 L32 76 L41 84 L50 76 L59 84 L68 76 L80 84 V48 C80 28 69 12 50 12Z" fill="#bfd6d0" stroke="#659b91" stroke-width="4" stroke-linejoin="round" /> <!-- Vytváří plášť ducha se zvlněným spodním okrajem. -->
+<path d="M29 44 Q37 34 46 44 L43 54 Q37 58 31 53Z M54 44 Q63 34 71 44 L69 53 Q63 58 57 54Z" fill="#1b252b" /> <!-- Nakreslí temné oči, které dávají duchovi zlověstný výraz. -->
+<circle cx="38" cy="47" r="2.5" fill="#b7ffb2" /> <!-- Přidá studený zelený odlesk do levého oka. -->
+<circle cx="63" cy="47" r="2.5" fill="#b7ffb2" /> <!-- Přidá studený zelený odlesk do pravého oka. -->
+<path d="M43 66 Q50 61 57 66" fill="none" stroke="#568078" stroke-width="3" stroke-linecap="round" /> <!-- Vykreslí neklidný úsměv ducha. -->
+</symbol> <!-- Uzavírá symbol ducha. -->
+<symbol id="bat" viewBox="0 0 100 100"> <!-- Strašidelná vektorová ikona netopýra s roztaženými křídly. -->
+<path d="M50 37 C40 24 27 18 12 20 L17 38 L5 32 L12 56 L4 53 Q13 77 37 72 L50 88 L63 72 Q87 77 96 53 L88 56 L95 32 L83 38 L88 20 C73 18 60 24 50 37Z" fill="#4b345f" stroke="#241b34" stroke-width="4" stroke-linejoin="round" /> <!-- Kreslí siluetu netopýra s vroubkovanými křídly. -->
+<path d="M50 37 L50 81 M19 43 L37 63 M81 43 L63 63" fill="none" stroke="#9c80ad" stroke-width="2" opacity=".75" /> <!-- Naznačí žilky v křídlech a střed těla netopýra. -->
+<path d="M39 49 L46 53 M61 53 L68 49" stroke="#e4a65e" stroke-width="4" stroke-linecap="round" /> <!-- Přidá dvě malé zářící oči. -->
+</symbol> <!-- Uzavírá symbol netopýra. -->
+<symbol id="eye" viewBox="0 0 100 100"> <!-- Strašidelná vektorová ikona prokletého oka obklopeného kostěnými hroty. -->
+<path d="M50 9 L59 25 L77 17 L76 36 L95 42 L81 55 L91 71 L71 72 L66 92 L51 79 L36 93 L30 74 L10 76 L19 58 L5 45 L24 37 L22 18 L41 25Z" fill="#6f2438" stroke="#321924" stroke-width="4" stroke-linejoin="round" /> <!-- Vytvoří zubatý temně červený rám oka. -->
+<path d="M17 51 Q50 19 83 51 Q50 82 17 51Z" fill="#d9c9b5" stroke="#4b3038" stroke-width="3" /> <!-- Vykreslí bělmo oka ve tvaru mandličky. -->
+<circle cx="50" cy="51" r="15" fill="#ad2940" /> <!-- Vytvoří krvavě červenou duhovku. -->
+<ellipse cx="50" cy="51" rx="4" ry="13" fill="#21121a" /> <!-- Nakreslí úzkou černou kočičí zorničku. -->
+<circle cx="44" cy="45" r="3" fill="#fff0d4" opacity=".8" /> <!-- Přidá odlesk pro mokrý a živý vzhled oka. -->
+</symbol> <!-- Uzavírá symbol prokletého oka. -->
+<symbol id="tombstone" viewBox="0 0 100 100"> <!-- Strašidelná vektorová ikona náhrobku s nápisem RIP. -->
+<path d="M20 87 V43 C20 24 33 12 50 12 C67 12 80 24 80 43 V87Z" fill="#778087" stroke="#35363e" stroke-width="4" stroke-linejoin="round" /> <!-- Kreslí kamennou desku s obloukovým vrškem. -->
+<path d="M28 86 V45 C28 30 37 21 50 21 C63 21 72 30 72 45 V86" fill="none" stroke="#aeb2aa" stroke-width="2" opacity=".65" /> <!-- Vytvoří světlý vnitřní okraj opotřebovaného kamene. -->
+<text x="50" y="58" text-anchor="middle" fill="#25252b" font-family="Georgia,serif" font-size="17" font-weight="700">RIP</text> <!-- Vepíše na kámen zkratku posledního rozloučení. -->
+<path d="M34 69 H66" stroke="#4b4b50" stroke-width="2" /> <!-- Přidá pod nápis oddělovací linku. -->
+</symbol> <!-- Uzavírá symbol náhrobku. -->
+<symbol id="reaper" viewBox="0 0 100 100"> <!-- Hlavní hororová vektorová ikona smrtky s kapucí a kosou. -->
+<path d="M85 13 L27 99" fill="none" stroke="#111015" stroke-width="8" stroke-linecap="round" /> <!-- Vede tmavou násadu kosy za postavou od pravého horního rohu k zemi. -->
+<path d="M82 17 L30 94" fill="none" stroke="#aaa6a1" stroke-width="1.8" stroke-linecap="round" /> <!-- Zachytí na násadě úzký studený odlesk kovu. -->
+<path d="M18 22 Q49 -3 87 9 L90 16 Q60 9 25 29Z" fill="#d7d6d1" stroke="#17141a" stroke-width="3.5" stroke-linejoin="round" /> <!-- Vytvoří dlouhé srpovité ostří s výrazným zahnutým hrotem. -->
+<path d="M25 23 Q52 5 83 12" fill="none" stroke="#fffdf3" stroke-width="1.6" stroke-linecap="round" /> <!-- Vykreslí tenkou hranu nabroušené čepele. -->
+<path d="M50 8 C37 15 27 25 26 41 C25 50 28 57 20 65 C14 71 13 78 9 83 C20 78 28 81 35 88 L35 97 C45 90 55 89 64 98 C68 87 76 81 91 84 C83 75 79 67 73 61 C80 43 73 19 50 8Z" fill="#111015" stroke="#302a35" stroke-width="3.5" stroke-linejoin="round" /> <!-- Siluetou hluboké špičaté kapuce a širokého potrhaného pláště připomene předlohu. -->
+<path d="M50 17 C39 20 32 29 32 43 L37 56 L48 66 L62 61 L71 47 C72 32 64 20 50 17Z" fill="#29242f" stroke="#514956" stroke-width="2.5" stroke-linejoin="round" /> <!-- Vykreslí vnitřní stín kapuce kolem lebky. -->
+<path d="M35 40 C36 27 43 20 50 18 C60 20 66 27 68 40 Q59 33 50 34 Q41 33 35 40Z" fill="#09090c" /> <!-- Stáhne okraj kapuce hluboko nad čelo. -->
+<path d="M50 30 C41 30 38 36 39 46 L43 55 L50 62 L57 56 L62 46 C63 36 59 30 50 30Z" fill="#d8d5cd" stroke="#6e6870" stroke-width="2.5" stroke-linejoin="round" /> <!-- Zobrazí bledou lebku jasně oddělenou od černé kápě. -->
+<path d="M38 41 Q43 35 48 41 L47 49 Q43 53 39 48Z M62 41 Q57 35 52 41 L53 49 Q57 53 61 48Z" fill="#111015" /> <!-- Vytvoří hluboké černé oční důlky lebky. -->
+<path d="M50 47 L45 54 L50 57 L55 54Z" fill="#211d22" /> <!-- Přidá ostrý stín nosní dutiny. -->
+<path d="M42 56 Q50 52 58 56 L57 62 Q50 66 43 62Z" fill="#171319" stroke="#4c454d" stroke-width="1.5" /> <!-- Otevře temnou čelistní dutinu pod nosem. -->
+<path d="M44 57 L44 62 M47 56 L47 64 M50 56 L50 64 M53 56 L53 64 M56 57 L56 62" stroke="#dedbd3" stroke-width="1.4" stroke-linecap="round" /> <!-- Rozdělí úsměv do drobných kostěných zubů. -->
+<path d="M37 70 Q43 76 48 72 M63 72 Q68 76 73 69 M41 82 Q49 78 56 84 M71 52 Q77 59 79 66" fill="none" stroke="#514956" stroke-width="2" stroke-linecap="round" opacity=".9" /> <!-- Naznačí potrhané záhyby látky a hlubší stín pláště. -->
+<path d="M49 66 C52 62 56 61 59 65 L65 67 L68 72 L63 73 L59 79 L53 76 L50 72Z" fill="#c7c2b9" stroke="#514956" stroke-width="2" stroke-linejoin="round" /> <!-- Přidá kostěnou ruku, která pevně svírá násadu kosy. -->
+<path d="M57 66 L61 71 M54 70 L59 74 M61 69 L65 71" fill="none" stroke="#716b70" stroke-width="1.5" stroke-linecap="round" /> <!-- Oddělí prsty na ruce omotané kolem topůrka. -->
+</symbol> <!-- Uzavírá symbol smrtky. -->
+<symbol id="demon" viewBox="0 0 100 100"> <!-- Ďábelská tvář podle přiložené předlohy, určená pro tři stejné symboly v hororu. -->
+<path d="M50 7 C39 1 27 6 25 19 L9 7 L15 31 L5 39 L20 53 L16 70 L33 76 L50 96 L67 76 L84 70 L80 53 L95 39 L85 31 L91 7 L75 19 C73 6 61 1 50 7Z" fill="#08080b" stroke="#f3eee9" stroke-width="3.5" stroke-linejoin="round" /> <!-- Vytvoří černou hlavu s ostrými rohy a světlým obvodem. -->
+<path d="M26 28 C31 15 42 12 50 17 C58 12 69 15 74 28 L78 42 L70 52 L68 68 L50 88 L32 68 L30 52 L22 42Z" fill="#c8172b" stroke="#25080e" stroke-width="4" stroke-linejoin="round" /> <!-- Vykreslí červenou tvář s hranatými tvářemi a špičatou bradou. -->
+<path d="M27 34 L37 26 L48 33 L44 39 L37 36 L31 42Z M73 34 L63 26 L52 33 L56 39 L63 36 L69 42Z" fill="#100b10" stroke="#08080b" stroke-width="2" stroke-linejoin="round" /> <!-- Zvedne obočí do hrozivého svraštěného výrazu. -->
+<path d="M31 42 Q39 36 47 43 L42 49 L34 49Z M69 42 Q61 36 53 43 L58 49 L66 49Z" fill="#f4eee5" stroke="#170c11" stroke-width="2" stroke-linejoin="round" /> <!-- Zableskne úzkýma světlýma očima pod černým obočím. -->
+<path d="M50 43 L43 56 L50 60 L57 56Z" fill="#7c0d1b" stroke="#26080e" stroke-width="2" stroke-linejoin="round" /> <!-- Zalomí nos do ostrého tmavého stínu. -->
+<path d="M31 56 Q50 48 69 56 L66 69 Q50 78 34 69Z" fill="#13080c" stroke="#25070d" stroke-width="3" stroke-linejoin="round" /> <!-- Otevře široký černý úsměv s ostrým okrajem. -->
+<path d="M36 56 L43 57 L42 65 L47 59 L51 67 L55 59 L60 65 L59 57 L65 56 L62 68 Q50 74 38 68Z" fill="#fff5e8" stroke="#6a2630" stroke-width="1.5" stroke-linejoin="round" /> <!-- Vloží řadu ostrých bílých zubů do démonického úsměvu. -->
+<path d="M17 23 L10 12 M83 23 L90 12 M23 65 L17 72 M77 65 L83 72" fill="none" stroke="#ddd8d4" stroke-width="2" stroke-linecap="round" /> <!-- Zvýrazní drobné špičaté rysy kolem okrajů tváře. -->
+</symbol> <!-- Uzavírá červený démonický jackpotový symbol. -->
+<symbol id="cherry" viewBox="0 0 100 100"> <!-- Definuje znovupoužitelnou vektorovou ikonu cherry. -->
+<path d="M48 52 C47 31 37 17 27 11 M51 51 C54 30 68 17 77 12" fill="none" stroke="#22563a" stroke-width="5" stroke-linecap="round" /> <!-- Kreslí stonky obou třešní. -->
+<path d="M50 50 C48 29 37 16 28 11 M52 49 C56 29 69 17 77 12" fill="none" stroke="#82c76a" stroke-width="1.5" stroke-linecap="round" opacity=".85" /> <!-- Přidává odlesk na stoncích. -->
+<path d="M54 22 C63 5 81 6 89 15 C80 29 66 31 54 22 Z" fill="url(#slot-leaf)" stroke="#27643a" stroke-width="2" /> <!-- Kreslí list. -->
+<path d="M57 21 Q71 16 84 13" fill="none" stroke="#d2ef9d" stroke-width="1.6" stroke-linecap="round" opacity=".8" /> <!-- Přidává odlesk listu. -->
+<ellipse cx="34" cy="84" rx="21" ry="5" fill="#38131a" opacity=".2" /> <!-- Oválný stín nebo tvar. -->
+<ellipse cx="69" cy="84" rx="21" ry="5" fill="#38131a" opacity=".2" /> <!-- Oválný stín nebo tvar. -->
+<circle cx="34" cy="64" r="22" fill="url(#fruit-ruby)" stroke="#86172a" stroke-width="2.5" /> <!-- Kruhový detail symbolu. -->
+<circle cx="68" cy="65" r="22" fill="url(#fruit-ruby)" stroke="#86172a" stroke-width="2.5" /> <!-- Kruhový detail symbolu. -->
+<ellipse cx="27" cy="55" rx="6.5" ry="3.5" fill="#fff3df" opacity=".78" transform="rotate(-33 27 55)" /> <!-- Oválný stín nebo tvar. -->
+<ellipse cx="61" cy="56" rx="6.5" ry="3.5" fill="#fff3df" opacity=".78" transform="rotate(-33 61 56)" /> <!-- Oválný stín nebo tvar. -->
+<path d="M18 68 Q31 80 43 74 M52 70 Q65 82 78 75" fill="none" stroke="#ff9d92" stroke-width="1.2" opacity=".5" /> <!-- Kreslí vektorovou křivku symbolu cherry; d určuje tvar, fill výplň a stroke obrys. -->
+</symbol> <!-- Uzavírá element <symbol>. -->
+
+<symbol id="seven" viewBox="0 0 100 100"> <!-- Definuje znovupoužitelnou vektorovou ikonu seven. -->
+<path d="M19 18 H84 V34 L51 84 H24 L58 39 H19 Z" transform="translate(2 3)" fill="#5d1021" /> <!-- Vytváří stín sedmičky. -->
+<path d="M17 14 H83 V31 L50 82 H23 L57 36 H17 Z" fill="url(#slot-red)" stroke="#741020" stroke-width="4" stroke-linejoin="round" /> <!-- Kreslí hlavní červený tvar sedmičky. -->
+<path d="M23 20 H75 V29 L48 69" fill="none" stroke="#ffb0a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".86" /> <!-- Přidává světlý odlesk. -->
+<path d="M29 76 L61 34" fill="none" stroke="#ff7e72" stroke-width="2" stroke-linecap="round" opacity=".42" /> <!-- Přidává jemnou odrazovou linku. -->
+</symbol> <!-- Uzavírá element <symbol>. -->
+
+<symbol id="diamond" viewBox="0 0 100 100"> <!-- Definuje znovupoužitelnou vektorovou ikonu diamond. -->
+<path d="M25 14 H75 L94 35 L50 92 L6 35 Z" fill="#1769d5" /> <!-- Kreslí obrys diamantu. -->
+<path d="M25 14 L39 35 H6 Z" fill="#8ce8ff" /> <!-- Vybarvuje levou horní plošku. -->
+<path d="M25 14 H75 L63 35 H39 Z" fill="#348fe9" /> <!-- Vybarvuje horní střední plošku. -->
+<path d="M75 14 L94 35 H63 Z" fill="#124eae" /> <!-- Vybarvuje pravou horní plošku. -->
+<path d="M6 35 H39 L50 92 Z" fill="#21a6eb" /> <!-- Vybarvuje levou spodní plošku. -->
+<path d="M39 35 H63 L50 92 Z" fill="#176fd5" /> <!-- Vybarvuje střední spodní plošku. -->
+<path d="M63 35 H94 L50 92 Z" fill="#0a3c91" /> <!-- Vybarvuje pravou spodní plošku. -->
+<path d="M25 14 H75" fill="none" stroke="#d7f8ff" stroke-width="1.3" opacity=".75" /> <!-- Přidává světlo na horní hraně. -->
+</symbol> <!-- Uzavírá element <symbol>. -->
+
+<symbol id="clover" viewBox="0 0 100 100"> <!-- Definuje znovupoužitelnou vektorovou ikonu clover. -->
+<ellipse cx="48" cy="89" rx="28" ry="4" fill="#183d23" opacity=".18" /> <!-- Oválný stín nebo tvar. -->
+<path d="M49 54 C43 67 30 81 13 86 C9 88 8 92 10 95 C28 93 44 80 53 60 Z" fill="url(#slot-clover-stem)" stroke="#247b2d" stroke-width="2.6" stroke-linejoin="round" /> <!-- Kreslí zahnutý stonek. -->
+<g fill="url(#slot-clover)" stroke="#19792b" stroke-width="3.2" stroke-linejoin="round"> <!-- Skupina tvarů se společnými SVG vlastnostmi. -->
+<path d="M50 53 C41 44 28 37 24 27 C19 16 27 8 38 12 C44 14 48 19 50 26 C53 18 59 12 67 12 C78 12 82 22 76 33 C71 43 59 49 50 53 Z" /> <!-- Vytvoří horní lístek. -->
+<path d="M50 53 C41 44 28 37 24 27 C19 16 27 8 38 12 C44 14 48 19 50 26 C53 18 59 12 67 12 C78 12 82 22 76 33 C71 43 59 49 50 53 Z" transform="rotate(90 50 53)" /> <!-- Otočí lístek doprava. -->
+<path d="M50 53 C41 44 28 37 24 27 C19 16 27 8 38 12 C44 14 48 19 50 26 C53 18 59 12 67 12 C78 12 82 22 76 33 C71 43 59 49 50 53 Z" transform="rotate(180 50 53)" /> <!-- Otočí lístek dolů. -->
+<path d="M50 53 C41 44 28 37 24 27 C19 16 27 8 38 12 C44 14 48 19 50 26 C53 18 59 12 67 12 C78 12 82 22 76 33 C71 43 59 49 50 53 Z" transform="rotate(270 50 53)" /> <!-- Otočí lístek doleva. -->
+</g> <!-- Uzavírá element <g>. -->
+<g fill="#ddff9a" opacity=".4"> <!-- Skupina tvarů se společnými SVG vlastnostmi. -->
+<path d="M48 48 C39 39 31 33 29 26 C27 20 33 16 38 18 C43 20 46 26 48 34 Z" /> <!-- Přidá světlý lesk na horním lístku. -->
+<path d="M48 48 C39 39 31 33 29 26 C27 20 33 16 38 18 C43 20 46 26 48 34 Z" transform="rotate(90 50 53)" /> <!-- Přidá lesk na pravém lístku. -->
+<path d="M48 48 C39 39 31 33 29 26 C27 20 33 16 38 18 C43 20 46 26 48 34 Z" transform="rotate(180 50 53)" /> <!-- Přidá lesk na spodním lístku. -->
+<path d="M48 48 C39 39 31 33 29 26 C27 20 33 16 38 18 C43 20 46 26 48 34 Z" transform="rotate(270 50 53)" /> <!-- Přidá lesk na levém lístku. -->
+</g> <!-- Uzavírá element <g>. -->
+<g fill="none" stroke="#237d31" stroke-width="1.7" stroke-linecap="round" opacity=".82"> <!-- Skupina tvarů se společnými SVG vlastnostmi. -->
+<path d="M50 51 C50 42 50 34 50 27" /> <!-- Kreslí žilku prvního lístku. -->
+<path d="M50 51 C50 42 50 34 50 27" transform="rotate(90 50 53)" /> <!-- Kreslí žilku pravého lístku. -->
+<path d="M50 51 C50 42 50 34 50 27" transform="rotate(180 50 53)" /> <!-- Kreslí žilku spodního lístku. -->
+<path d="M50 51 C50 42 50 34 50 27" transform="rotate(270 50 53)" /> <!-- Kreslí žilku levého lístku. -->
+</g> <!-- Uzavírá element <g>. -->
+<path d="M44 65 C35 76 24 84 14 89" fill="none" stroke="#b3ed68" stroke-width="1.5" stroke-linecap="round" opacity=".72" /> <!-- Přidává světelný odlesk na stonku. -->
+<circle cx="50" cy="53" r="2.6" fill="#ddff9a" stroke="#19792b" stroke-width="1" /> <!-- Kruhový detail symbolu. -->
+</symbol> <!-- Uzavírá element <symbol>. -->
+
+<symbol id="star" viewBox="0 0 100 100"> <!-- Definuje znovupoužitelnou vektorovou ikonu star. -->
+<path d="M50 7 L63 36 L94 38 L70 58 L78 89 L50 72 L22 89 L30 58 L6 38 L37 36 Z" transform="translate(2 3)" fill="#87531d" /> <!-- Kreslí stín hvězdy. -->
+<path d="M50 5 L63 34 L95 36 L71 57 L79 90 L50 73 L21 90 L29 57 L5 36 L37 34 Z" fill="url(#slot-gold)" stroke="#99601d" stroke-width="3.5" stroke-linejoin="round" /> <!-- Kreslí zlatý obrys hvězdy. -->
+<path d="M50 13 L60 38 L85 39 L66 55 L72 80 L50 67 Z" fill="#fff1bd" opacity=".65" /> <!-- Vybarvuje světlou část hvězdy. -->
+<path d="M50 13 L37 39 L15 38 L34 55 L28 80 L50 67 Z" fill="#d9932e" opacity=".48" /> <!-- Vybarvuje tmavší část hvězdy. -->
+<path d="M38 37 L50 13 L60 38" fill="none" stroke="#fff7d6" stroke-width="1.7" stroke-linejoin="round" opacity=".8" /> <!-- Přidává světlou linku. -->
+</symbol> <!-- Uzavírá element <symbol>. -->
+
+<symbol id="crown" viewBox="0 0 100 100"> <!-- Definuje znovupoužitelnou vektorovou ikonu crown. -->
+<path d="M10 35 L26 51 L24 23 L42 43 L50 8 L58 43 L76 23 L74 51 L90 35 L84 68 H16 Z" transform="translate(0 3)" fill="#8e591c" /> <!-- Kreslí stín koruny. -->
+<path d="M10 33 L26 49 L24 21 L42 41 L50 6 L58 41 L76 21 L74 49 L90 33 L84 66 H16 Z" fill="url(#slot-gold)" stroke="#99601d" stroke-width="2.5" stroke-linejoin="round" /> <!-- Kreslí hlavní obrys koruny. -->
+<path d="M12 35 L27 50 L27 65 H18 Z" fill="#f8d477" /> <!-- Vybarvuje levý díl koruny. -->
+<path d="M26 47 L50 8 L43 65 H28 Z" fill="#ffe28a" /> <!-- Vybarvuje světlý střed. -->
+<path d="M50 8 L72 47 L70 65 H43 Z" fill="#e9ad37" /> <!-- Vybarvuje pravý střed. -->
+<path d="M73 50 L88 35 L82 65 H70 Z" fill="#c98923" /> <!-- Vybarvuje pravý okraj. -->
+<path d="M16 65 H84 L82 77 H18 Z" fill="#d89525" stroke="#9d641c" stroke-width="1.5" /> <!-- Kreslí spodní část koruny. -->
+<rect x="13" y="75" width="74" height="9" rx="4.5" fill="url(#slot-gold)" stroke="#a86b1b" stroke-width="1.5" /> <!-- Obdélníková část symbolu. -->
+<rect x="14" y="85" width="72" height="7" rx="3.5" fill="#e6a72f" stroke="#a86b1b" stroke-width="1.5" /> <!-- Obdélníková část symbolu. -->
+<path d="M19 68 H81" fill="none" stroke="#fff0b0" stroke-width="1.8" stroke-linecap="round" opacity=".8" /> <!-- Kreslí vektorovou křivku symbolu crown; d určuje tvar, fill výplň a stroke obrys. -->
+<path d="M50 42 L61 48 L61 58 L50 64 L39 58 L39 48 Z" fill="#48bea9" stroke="#238d84" stroke-width="1.5" stroke-linejoin="round" /> <!-- Kreslí vektorovou křivku symbolu crown; d určuje tvar, fill výplň a stroke obrys. -->
+<path d="M50 42 L56 48 H44 Z" fill="#f1fff0" /> <!-- Kreslí vektorovou křivku symbolu crown; d určuje tvar, fill výplň a stroke obrys. -->
+<path d="M39 48 L44 48 L50 55 L50 64 L39 58 Z" fill="#35aa9e" /> <!-- Kreslí vektorovou křivku symbolu crown; d určuje tvar, fill výplň a stroke obrys. -->
+<path d="M61 48 L56 48 L50 55 L50 64 L61 58 Z" fill="#86e0ca" /> <!-- Kreslí vektorovou křivku symbolu crown; d určuje tvar, fill výplň a stroke obrys. -->
+<circle cx="10" cy="33" r="5.5" fill="url(#slot-gold)" stroke="#c98a22" stroke-width="1.5" /> <!-- Kruhový detail symbolu. -->
+<circle cx="24" cy="21" r="5" fill="url(#slot-gold)" stroke="#c98a22" stroke-width="1.5" /> <!-- Kruhový detail symbolu. -->
+<circle cx="50" cy="7" r="6" fill="url(#slot-gold)" stroke="#c98a22" stroke-width="1.5" /> <!-- Kruhový detail symbolu. -->
+<circle cx="76" cy="21" r="5" fill="url(#slot-gold)" stroke="#c98a22" stroke-width="1.5" /> <!-- Kruhový detail symbolu. -->
+<circle cx="90" cy="33" r="5.5" fill="url(#slot-gold)" stroke="#c98a22" stroke-width="1.5" /> <!-- Kruhový detail symbolu. -->
+<ellipse cx="8.5" cy="31" rx="1.4" ry="2.4" fill="#fff3c1" opacity=".8" /> <!-- Oválný stín nebo tvar. -->
+<ellipse cx="22.5" cy="19.5" rx="1.3" ry="2" fill="#fff3c1" opacity=".8" /> <!-- Oválný stín nebo tvar. -->
+<ellipse cx="48.5" cy="5.5" rx="1.5" ry="2.4" fill="#fff3c1" opacity=".8" /> <!-- Oválný stín nebo tvar. -->
+<ellipse cx="74.5" cy="19.5" rx="1.3" ry="2" fill="#fff3c1" opacity=".8" /> <!-- Oválný stín nebo tvar. -->
+<ellipse cx="88.5" cy="31" rx="1.4" ry="2.4" fill="#fff3c1" opacity=".8" /> <!-- Oválný stín nebo tvar. -->
+</symbol> <!-- Uzavírá element <symbol>. -->
+</svg> <!-- Uzavírá element <svg>. -->
+
+<div class="ambient ambient--ruby" aria-hidden="true"></div> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="ambient ambient--gold" aria-hidden="true"></div> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="ambient-grid" aria-hidden="true"></div> <!-- Obal pro obsah nebo rozvržení. -->
+
+<header class="topbar"> <!-- Horní lišta s logem a navigací. -->
+<a class="brand" href="#" aria-label="LUCKY//LAB — úvodní stránka"> <!-- Značka Lucky Lab. -->
+<span class="brand-mark" aria-hidden="true">L</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<span class="brand-name">LUCKY<span>//LAB</span><small id="brandTagline">VEGAS AFTER DARK</small></span> <!-- Značka s názvem herního režimu. -->
+</a> <!-- Uzavírá element <a>. -->
+<div class="topbar-right"> <!-- Obal pro obsah nebo rozvržení. -->
+<a class="top-link" href="#pravidla">Pravidla hry</a> <!-- Odkaz na jinou část stránky. -->
+<div class="online"><span class="online-dot"></span><span id="onlineLabel">HRA PRÁVĚ BĚŽÍ</span></div> <!-- Ukazuje stav hry v horní liště. -->
+</div> <!-- Uzavírá element <div>. -->
+</header> <!-- Uzavírá element <header>. -->
+
+<main class="container"> <!-- Hlavní obsah webu. -->
+<section class="hero"> <!-- Úvodní text a pozvánka ke hře. -->
+<div class="hero-copy"> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="eyebrow"><span class="eyebrow-line"></span><span id="heroEyebrowText">ZLATÁ ÉRA LAS VEGAS</span></div> <!-- Náladový popisek úvodní části. -->
+<h1 id="heroTitle">Štěstí má<br /><em>svůj styl.</em></h1> <!-- Hlavní nadpis stránky. -->
+<p id="heroDescription">Roztoč válce, chyť správnou kombinaci a nech se na chvíli unést atmosférou nočního Vegas.</p> <!-- Úvodní pozvánka do hry. -->
+<a class="hero-link" id="heroLink" href="#automat">VYRAZIT KE HRACÍMU STOLU <span aria-hidden="true">↓</span></a> <!-- Odkaz na automat s textem podle režimu. -->
+</div> <!-- Uzavírá element <div>. -->
+<aside class="hero-ticket" aria-label="Virtuální jackpot"> <!-- Doplňkový panel. -->
+<div class="ticket-orbit" aria-hidden="true"><span id="ticketOrbitNumber">777</span></div> <!-- Okružní symbol jackpotu nebo hororového kódu. -->
+<div class="ticket-copy"> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="ticket-kicker" id="ticketKicker">ČEKÁ NA TEBE</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<strong id="ticketHeadline">JACKPOT</strong> <!-- Zvýrazněný jackpot nebo varování podle režimu. -->
+<span class="ticket-value" id="ticketValue">až 20× sázky</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<span class="ticket-star" aria-hidden="true">✦</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</aside> <!-- Uzavírá element <aside>. -->
+</section> <!-- Uzavírá element <section>. -->
+
+<section class="stats" aria-label="Tvoje statistiky"> <!-- Přehled herních a jackpotových statistik. -->
+<article class="stat-card stat-card--balance"> <!-- Samostatná karta nebo panel. -->
+<span class="stat-icon" aria-hidden="true">◈</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<div><span class="stat-label">TVŮJ ZŮSTATEK</span><strong id="balance">1 000 <small>LC</small></strong></div> <!-- Zobrazení zůstatku kreditů. -->
+<span class="stat-caption">virtuální kredity</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</article> <!-- Uzavírá element <article>. -->
+<article class="stat-card"> <!-- Samostatná karta nebo panel. -->
+<span class="stat-icon stat-icon--rose" aria-hidden="true">✦</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<div><span class="stat-label">VÝHRY</span><strong id="wins">0</strong></div> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="stat-caption">úspěšná kola</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</article> <!-- Uzavírá element <article>. -->
+<article class="stat-card"> <!-- Samostatná karta nebo panel. -->
+<span class="stat-icon stat-icon--muted" aria-hidden="true">▤</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<div><span class="stat-label">ODEHRÁNO</span><strong id="games">0</strong></div> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="stat-caption">kol v této návštěvě</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</article> <!-- Uzavírá element <article>. -->
+<article class="stat-card stat-card--jackpots" aria-label="Dlouhodobý přehled jackpotů"> <!-- Samostatná karta nebo panel. -->
+<span class="stat-icon stat-icon--jackpot" aria-hidden="true">♛</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<div><span class="stat-label">JACKPOTY CELKEM</span><strong id="jackpotCount">0</strong></div> <!-- Počítadlo všech získaných jackpotů. -->
+<div class="jackpot-progress"> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="jackpot-progress-copy"><span id="jackpotProgressText">0 / 3 → +300 LC</span><small id="jackpotPayout">Celkem 0 · rekord 0 LC</small></div> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="jackpot-progress-track" role="progressbar" aria-label="Postup k bonusu za jackpoty" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="jackpotProgressBar"></span></div> <!-- Vyplňovaná část postupu k bonusu. -->
+</div> <!-- Uzavírá element <div>. -->
+</article> <!-- Uzavírá element <article>. -->
+</section> <!-- Uzavírá element <section>. -->
+
+<section class="game-card" id="automat" aria-labelledby="gameTitle"> <!-- Související část obsahu. -->
+<div class="game-heading"> <!-- Obal pro obsah nebo rozvržení. -->
+<div> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="section-kicker" id="gameKicker">HLAVNÍ ATRAKCE</span> <!-- Náladový popisek herní plochy. -->
+<h2 id="gameTitle">Lucky Slots <span>№ 777</span></h2> <!-- Nadpis sekce. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="machine-status" id="machineStatus" data-state="ready"><span></span><span id="machineStatusText">PŘIPRAVENO KE HŘE</span></div> <!-- Obal pro obsah nebo rozvržení. -->
+</div> <!-- Uzavírá element <div>. -->
+
+<div class="machine-stage"> <!-- Prostor pro automat a páku. -->
+<div class="machine" aria-label="Hrací automat Lucky Slots"> <!-- Tělo hracího automatu. -->
+<div class="machine-top"> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="top-light" aria-hidden="true"></span> <!-- Krátký textový nebo dekorativní prvek. -->
+<span class="machine-top-title" id="machineTopTitle"><span>✦</span> LUCKY JACKPOT <span>✦</span></span> <!-- Proměnlivý nápis na horním dílu automatu. -->
+<span class="top-light" aria-hidden="true"></span> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="machine-body"> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="machine-decoration" aria-hidden="true"><span>✦</span><strong id="machineDecorationNumber">777</strong><span>✦</span></div> <!-- Ozdobné číslo se mění podle herního režimu. -->
+<div class="reel-frame" aria-label="Výsledek automatu"> <!-- Rám všech tří válců. -->
+<div class="reel-window" id="reel1" role="img" aria-label="Válec 1: třešně"><div class="reel-symbol"><svg viewBox="0 0 100 100"><use href="#cherry" /></svg></div></div> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="reel-window" id="reel2" role="img" aria-label="Válec 2: sedmička"><div class="reel-symbol"><svg viewBox="0 0 100 100"><use href="#seven" /></svg></div></div> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="reel-window" id="reel3" role="img" aria-label="Válec 3: diamant"><div class="reel-symbol"><svg viewBox="0 0 100 100"><use href="#diamond" /></svg></div></div> <!-- Obal pro obsah nebo rozvržení. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="machine-brand" aria-hidden="true"><span id="machineBrandFirst">LUCKY</span><strong id="machineBrandNumber">777</strong><span id="machineBrandLast">VEGAS</span></div> <!-- Proměnlivý štítek značky přímo na automatu. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="machine-base"><span>✦</span> <span id="machineBaseText">POCTIVÁ VIRTUÁLNÍ ZÁBAVA</span> <span>✦</span></div> <!-- Varovný nápis na podstavci automatu. -->
+<div class="machine-lower-panel" aria-hidden="true"> <!-- Vyplní spodní čelní panel automatu propracovanými kasinovými rytinami. -->
+<span class="lower-panel-screw lower-panel-screw--top-left"></span> <!-- Levý horní mosazný šroub spodního panelu. -->
+<span class="lower-panel-screw lower-panel-screw--top-right"></span> <!-- Pravý horní mosazný šroub spodního panelu. -->
+<span class="lower-panel-screw lower-panel-screw--bottom-left"></span> <!-- Levý dolní mosazný šroub spodního panelu. -->
+<span class="lower-panel-screw lower-panel-screw--bottom-right"></span> <!-- Pravý dolní mosazný šroub spodního panelu. -->
+<div class="lower-panel-header"><span>NEVADA</span><span class="lower-header-rule"></span><span>EST. 1977</span></div> <!-- Zdobená horní linka spodního panelu. -->
+<div class="lower-emblem"> <!-- Uprostřed panelu je zapuštěný medailon se značkou automatu. -->
+<span class="lower-emblem-overline">LUCKY <i>✦</i> LAB</span> <!-- Jemný nápis vyrytý nad číslem medailonu. -->
+<div class="lower-emblem-number"><span>✦</span><strong id="lowerPanelNumber">777</strong><span>✦</span></div> <!-- Hlavní číslo mosazného medailonu. -->
+<span class="lower-emblem-caption">GRAND CASINO</span> <!-- Nápis pod ozdobným číslem. -->
+</div> <!-- Uzavírá středový mosazný medailon. -->
+<div class="lower-panel-side lower-panel-side--left"><span>♛</span><small>HIGH<br />LIMIT</small></div> <!-- Levý boční znak na dekorativním panelu. -->
+<div class="lower-panel-side lower-panel-side--right"><span>♛</span><small>LUCKY<br />ROOM</small></div> <!-- Pravý boční znak na dekorativním panelu. -->
+<div class="lower-panel-grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div> <!-- Devět jemných větracích lamel pod medailonem. -->
+<div class="lower-panel-footer"><span id="machineLowerLeft">VEGAS, NEVADA</span><span class="lower-footer-lamp"></span><span id="machineLowerRight">HIGH LIMIT</span></div> <!-- Spodní řada s názvem sálu a drobnou kontrolkou. -->
+<div class="mechanism-window" aria-hidden="true"> <!-- Odhalí vnitřek automatu jen v režimu 666. -->
+<svg class="mechanism-gears" viewBox="0 0 360 190" aria-hidden="true"> <!-- Tři ozubená kola se otáčejí proti sobě v otevřené skříni. -->
+<g class="gear-housing" transform="translate(125 98)"> <!-- Umístí největší kolo do středu utrženého krytu. -->
+<g class="gear-rotor gear-rotor--clockwise"> <!-- Roztočí hlavní těžké ozubené kolo. -->
+<circle r="48" fill="#171419" stroke="#0a090d" stroke-width="21" stroke-dasharray="8 4" /> <!-- Vytvoří zuby na obvodu hlavního kola. -->
+<circle r="39" fill="#4d4143" stroke="#c16a63" stroke-width="4" /> <!-- Vykreslí zrezlou kovovou obruč hlavního kola. -->
+<path d="M0 -33V33 M-33 0H33 M-23 -23L23 23 M23 -23L-23 23" stroke="#b68c7d" stroke-width="7" /> <!-- Přidá osm silných ramen mezi obvodem a středem. -->
+<circle r="13" fill="#17151a" stroke="#d6a28b" stroke-width="5" /> <!-- Zasadí hluboký náboj hlavní osy. -->
+<circle r="4" fill="#e0b49a" /> <!-- Rozsvítí malý střed hlavní osy. -->
+</g> <!-- Uzavírá rotující hlavní kolo. -->
+</g> <!-- Uzavírá umístění hlavního kola. -->
+<g class="gear-housing" transform="translate(210 65)"> <!-- Usadí menší horní ozubené kolo do vytrženého rámu. -->
+<g class="gear-rotor gear-rotor--counter"> <!-- Otočí malé horní kolo opačným směrem. -->
+<circle r="31" fill="#171419" stroke="#0a090d" stroke-width="17" stroke-dasharray="6 3" /> <!-- Vytvoří pravidelné zuby na menším kole. -->
+<circle r="24" fill="#555054" stroke="#a98d80" stroke-width="3" /> <!-- Přidá starou kovovou obrubu menšího kola. -->
+<path d="M0 -20V20 M-20 0H20 M-14 -14L14 14 M14 -14L-14 14" stroke="#b9aaa0" stroke-width="4" /> <!-- Spojí zuby a střed čtyřmi krátkými rameny. -->
+<circle r="8" fill="#17151a" stroke="#cfb5a6" stroke-width="3" /> <!-- Vytvoří středovou objímku horní osy. -->
+</g> <!-- Uzavírá rotující horní kolo. -->
+</g> <!-- Uzavírá umístění horního kola. -->
+<g class="gear-housing" transform="translate(211 130)"> <!-- Přidá třetí kolo dole vpravo, aby se ozubený mechanismus propojil. -->
+<g class="gear-rotor gear-rotor--clockwise gear-rotor--small"> <!-- Roztočí spodní kolo stejným směrem jako hlavní osu. -->
+<circle r="29" fill="#171419" stroke="#0a090d" stroke-width="16" stroke-dasharray="5 3" /> <!-- Vytvoří menší zuby pro zapadající převod. -->
+<circle r="21" fill="#51484a" stroke="#bb765f" stroke-width="3" /> <!-- Vykreslí měděně zbarvený okraj třetího kola. -->
+<path d="M0 -18V18 M-18 0H18 M-13 -13L13 13 M13 -13L-13 13" stroke="#c5a391" stroke-width="4" /> <!-- Vytvoří kovové příčky kolem třetí osy. -->
+<circle r="7" fill="#151319" stroke="#d18d73" stroke-width="3" /> <!-- Uzavře ozubený kotouč tmavým středem. -->
+</g> <!-- Uzavírá rotující spodní kolo. -->
+</g> <!-- Uzavírá umístění spodního kola. -->
+<path d="M267 93 L292 107 L283 119 L260 106 M54 145 L82 127 L91 137 L68 160" fill="none" stroke="#a94a52" stroke-width="5" stroke-linecap="round" /> <!-- Naznačí dvě potrhané hadice vedoucí za ozubenými koly. -->
+</svg> <!-- Uzavírá kresbu převodů uvnitř skříně. -->
+<span class="mechanism-label">CORE // 666</span> <!-- Označí odhalené prokleté jádro stroje. -->
+</div> <!-- Uzavírá rozbitý otvor do vnitřku automatu. -->
+<span class="machine-panel-tear machine-panel-tear--top" aria-hidden="true"></span> <!-- Horní ohnutý plech lemuje utržený otvor. -->
+<span class="machine-panel-tear machine-panel-tear--bottom" aria-hidden="true"></span> <!-- Spodní roztřepený lem působí jako rozříznutý kryt. -->
+</div> <!-- Uzavírá zdobenou zlatou spodní část automatu. -->
+<svg class="machine-webs" viewBox="0 0 490 270" preserveAspectRatio="none" aria-hidden="true"> <!-- Pavučiny se objeví pouze ve strašidelném režimu. -->
+<g class="machine-web machine-web--left" fill="none" stroke-linecap="round"> <!-- Levý roh zaroste jemnou koutovou pavučinou. -->
+<path d="M0 0 128 112 M0 34 98 86 M0 70 65 61 M24 0 82 78 M55 0 69 59 M88 0 65 44" /> <!-- Paprsky pavučiny sbíhající se do starého rohu. -->
+<path d="M0 18 Q18 0 42 0 M0 38 Q40 0 68 0 M0 58 Q60 0 92 0 M18 50 Q35 25 54 23 M35 66 Q58 37 76 34 M56 83 Q78 52 99 49" /> <!-- Křivé příčné nitě pavučiny v levém rohu. -->
+</g> <!-- Uzavírá levou pavučinu. -->
+<g class="machine-web machine-web--right" fill="none" stroke-linecap="round"> <!-- Pravý roh dostane druhou povislou pavučinu. -->
+<path d="M490 0 362 113 M490 31 392 88 M490 69 425 62 M466 0 408 79 M435 0 421 60 M402 0 425 45" /> <!-- Paprsky pavučiny sbíhající se do pravého rohu. -->
+<path d="M490 18 Q472 0 448 0 M490 39 Q450 0 422 0 M490 60 Q430 0 398 0 M472 50 Q455 26 436 23 M455 68 Q432 39 414 35 M434 84 Q411 54 391 49" /> <!-- Příčné nitě s nepravidelným povislým tvarem. -->
+</g> <!-- Uzavírá pravou pavučinu. -->
+<g class="machine-spider" fill="none" stroke-linecap="round" stroke-linejoin="round"> <!-- Malý pavouk visí na vlákně nad starým medailonem. -->
+<path d="M424 0 420 67 M410 83 399 76 392 63 M410 84 397 88 390 99 M415 86 407 100 407 110 M415 86 414 101 419 110 M426 83 437 76 443 63 M426 84 439 88 446 99 M421 86 429 100 429 110 M421 86 422 101 417 110" /> <!-- Tenké nohy a závěsné vlákno pavouka. -->
+<ellipse cx="418" cy="78" rx="7" ry="9" /> <!-- Tělo pavouka v tmavém pravém rohu. -->
+<circle cx="418" cy="68" r="4" /> <!-- Hlava pavouka na niti. -->
+</g> <!-- Uzavírá siluetu pavouka. -->
+</svg> <!-- Uzavírá hororové pavučiny. -->
+<svg class="machine-fractures" viewBox="0 0 490 650" preserveAspectRatio="none" aria-hidden="true"> <!-- Jemné praskliny dávají skříni vzhled starého poškozeného stroje. -->
+<g class="fracture-shadow" fill="none" stroke-linecap="round" stroke-linejoin="round"> <!-- Tmavá spodní hrana dodává prasklinám hloubku. -->
+<path d="M482 43 466 59 473 74 455 92 459 109 443 126 448 143 430 160 434 177 418 194" /> <!-- Hlavní prasklina se táhne z pravého horního rohu po skle. -->
+<path d="M466 59 449 53 438 40 M455 92 472 98 484 112 M443 126 427 120 416 108 M430 160 446 168 456 183" /> <!-- Krátké odbočky lámou hlavní prasklinu do nepravidelného tvaru. -->
+<path d="M8 486 25 499 20 516 40 531 36 549 55 563 51 581 69 595" /> <!-- Druhá prasklina stoupá od levého spodního okraje. -->
+<path d="M25 499 39 483 51 475 M40 531 57 523 68 510 M55 563 73 570 84 584" /> <!-- Odbočky na spodní prasklině připomínají rozbité sklo. -->
+</g> <!-- Uzavírá tmavé spodní hrany prasklin. -->
+<g class="fracture-light" fill="none" stroke-linecap="round" stroke-linejoin="round"> <!-- Bledý odlesk zachovává čitelnost poškozeného skla. -->
+<path d="M482 43 466 59 473 74 455 92 459 109 443 126 448 143 430 160 434 177 418 194" /> <!-- Odlesk hlavní praskliny podtrhne její členitost. -->
+<path d="M466 59 449 53 438 40 M455 92 472 98 484 112 M443 126 427 120 416 108 M430 160 446 168 456 183" /> <!-- Jemné odlesky odboček zachytí světlo automatu. -->
+<path d="M8 486 25 499 20 516 40 531 36 549 55 563 51 581 69 595" /> <!-- Odlesk praskliny u levého spodního okraje. -->
+<path d="M25 499 39 483 51 475 M40 531 57 523 68 510 M55 563 73 570 84 584" /> <!-- Odlesky drobných bočních trhlin. -->
+</g> <!-- Uzavírá světlé hrany prasklin. -->
+<g class="fracture-shards" fill="#24101b" stroke="#dc7d90" stroke-width="1.5"> <!-- Odštípnuté kusy skla vyletí ze skříně při smrti. -->
+<polygon class="fracture-shard fracture-shard--one" points="443,101 468,110 451,132 433,120" /> <!-- První střep odlétá z pravého horního rámu. -->
+<polygon class="fracture-shard fracture-shard--two" points="414,169 438,177 423,198 404,187" /> <!-- Druhý střep se odtrhne od popraskané skříně. -->
+<polygon class="fracture-shard fracture-shard--three" points="34,517 59,526 42,547 25,536" /> <!-- Třetí střep vyrazí z levého dolního rohu. -->
+<polygon class="fracture-shard fracture-shard--four" points="60,564 83,570 69,593 49,582" /> <!-- Čtvrtý střep doplní rozpad spodního panelu. -->
+<polygon class="fracture-shard fracture-shard--five" points="36,170 57,178 43,199 25,187" /> <!-- Pátý střep se při smrti utrhne z levé hrany komory. -->
+<polygon class="fracture-shard fracture-shard--six" points="448,300 473,309 457,330 438,318" /> <!-- Šestý střep vyletí z pravého boku automatu. -->
+<polygon class="fracture-shard fracture-shard--seven" points="96,599 121,608 104,629 84,616" /> <!-- Sedmý střep odlétne ze spodního levého rohu. -->
+<polygon class="fracture-shard fracture-shard--eight" points="395,527 418,536 404,558 385,545" /> <!-- Osmý střep se odlomí u pravé hrany otevřeného mechanismu. -->
+</g> <!-- Uzavírá létající střepy skla. -->
+</svg> <!-- Uzavírá dekorativní praskliny automatu. -->
+</div> <!-- Uzavírá element <div>. -->
+
+<div class="lever-area"> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="lever-base"> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="lever-joint" aria-hidden="true"></div> <!-- Obal pro obsah nebo rozvržení. -->
+<button id="lever" class="lever" type="button" aria-label="Zatáhnout za páku a roztočit automat"> <!-- Páka spouštějící hru. -->
+<span class="lever-rod" aria-hidden="true"></span> <!-- Krátký textový nebo dekorativní prvek. -->
+<span class="lever-ball" aria-hidden="true"></span> <!-- Krátký textový nebo dekorativní prvek. -->
+</button> <!-- Uzavírá element <button>. -->
+</div> <!-- Uzavírá element <div>. -->
+<span class="lever-caption">ZATÁHNI ZA PÁKU</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+</div> <!-- Uzavírá element <div>. -->
+
+<div class="game-message" id="result" data-state="ready" role="status" aria-live="polite"> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="message-spark" aria-hidden="true">✦</span><span class="message-text">Automat čeká na tvůj první tah.</span><span class="message-spark" aria-hidden="true">✦</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+
+<div class="control-row"> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="bet-control"> <!-- Obal pro obsah nebo rozvržení. -->
+<label for="bet">SÁZKA ZA KOLO</label> <!-- Popisek ovládacího prvku. -->
+<div class="select-wrap"> <!-- Obal pro obsah nebo rozvržení. -->
+<select id="bet" aria-describedby="betHint"> <!-- Výběr výše sázky. -->
+<option value="10">10 LC</option> <!-- Jedna dostupná výše sázky. -->
+<option value="25">25 LC</option> <!-- Jedna dostupná výše sázky. -->
+<option value="50" selected>50 LC</option> <!-- Jedna dostupná výše sázky. -->
+<option value="100">100 LC</option> <!-- Jedna dostupná výše sázky. -->
+</select> <!-- Uzavírá element <select>. -->
+<span aria-hidden="true">⌄</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<span id="betHint" class="bet-hint">Vyber si částku před roztočením.</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<button id="spinButton" class="spin-button" type="button"> <!-- Tlačítko roztočení válců. -->
+<span class="spin-button-star" aria-hidden="true">✦</span><span>ROZTOČIT</span><span class="spin-button-arrow" aria-hidden="true">↗</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</button> <!-- Uzavírá element <button>. -->
+</div> <!-- Uzavírá element <div>. -->
+<p class="game-disclaimer"><span aria-hidden="true">◈</span> Jen virtuální kredity. Bez skutečných peněz, vkladů i výher.</p> <!-- Odstavec s textem. -->
+</section> <!-- Uzavírá element <section>. -->
+
+<section class="bottom-grid" id="pravidla"> <!-- Související část obsahu. -->
+<article class="info-panel history-panel"> <!-- Samostatná karta nebo panel. -->
+<div class="panel-heading"> <!-- Obal pro obsah nebo rozvržení. -->
+<div><span class="section-kicker">PŘEHLED KOL</span><h3>Tvoje historie</h3></div> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="panel-actions"> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="panel-count" id="historyCount">0 KOL</span> <!-- Počet odehraných kol. -->
+<button id="resetButton" class="reset-button" type="button" aria-label="Začít novou návštěvu a obnovit kredit i statistiky"> <!-- Ovládací tlačítko. -->
+<span aria-hidden="true">↻</span> NOVÁ HRA <!-- Krátký textový nebo dekorativní prvek. -->
+</button> <!-- Uzavírá element <button>. -->
+</div> <!-- Uzavírá element <div>. -->
+</div> <!-- Uzavírá element <div>. -->
+<ul id="historyList" aria-live="polite"> <!-- Seznam výsledků hry. -->
+<li class="empty-history"><span aria-hidden="true">◌</span><span>Po první hře se tu objeví tvůj přehled.</span></li> <!-- Jedna položka seznamu. -->
+</ul> <!-- Uzavírá element <ul>. -->
+<button id="historyToggle" class="history-toggle" type="button" aria-controls="historyList" aria-expanded="false" hidden>ZOBRAZIT CELOU HISTORII</button> <!-- Tlačítko pro rozbalení celé historie. -->
+</article> <!-- Uzavírá element <article>. -->
+
+<article class="info-panel paytable-panel"> <!-- Samostatná karta nebo panel. -->
+<div class="panel-heading"> <!-- Obal pro obsah nebo rozvržení. -->
+<div><span class="section-kicker">VÝHERNÍ KOMBINACE</span><h3>Výplatní tabulka</h3></div> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="paytable-chip">VÝPLATA</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="payline payline--jackpot payline--classic"> <!-- Obal pro běžný jackpot v klasickém režimu. -->
+<span class="pay-symbols"><svg><use href="#seven" /></svg><svg><use href="#seven" /></svg><svg><use href="#seven" /></svg></span> <!-- Krátký textový nebo dekorativní prvek. -->
+<span class="payline-label">Tři sedmičky <small>Hlavní jackpot</small></span><strong>20×</strong> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="payline payline--classic"> <!-- Obal pro diamantovou výhru v klasickém režimu. -->
+<span class="pay-symbols"><svg><use href="#diamond" /></svg><svg><use href="#diamond" /></svg><svg><use href="#diamond" /></svg></span> <!-- Krátký textový nebo dekorativní prvek. -->
+<span class="payline-label">Tři diamanty</span><strong>8×</strong> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="payline payline--classic"> <!-- Obal pro běžnou trojici v klasickém režimu. -->
+<span class="pay-symbols"><svg><use href="#cherry" /></svg><svg><use href="#cherry" /></svg><svg><use href="#cherry" /></svg></span> <!-- Krátký textový nebo dekorativní prvek. -->
+<span class="payline-label">Tři stejné symboly <small>(mimo sedmiček a diamantů)</small></span><strong>5×</strong> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="payline payline--pair payline--classic"> <!-- Obal pro dvojici v klasickém režimu. -->
+<span class="pair-symbol" aria-hidden="true">✦ ✦</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<span class="payline-label">Dva stejné symboly</span><strong>1,5×</strong> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<div class="payline payline--horror"> <!-- Obal pro výhru za duchy v hororovém režimu. -->
+<span class="pay-symbols"><svg><use href="#ghost" /></svg><svg><use href="#ghost" /></svg><svg><use href="#ghost" /></svg></span> <!-- Ukazuje tři přízračné symboly. -->
+<span class="payline-label">Seance duchů <small>3 duchové</small></span><strong>20×</strong> <!-- Zobrazuje vyšší výplatu za duchy. -->
+</div> <!-- Uzavírá výplatu za duchy. -->
+<div class="payline payline--horror"> <!-- Obal pro výhru za netopýry v hororovém režimu. -->
+<span class="pay-symbols"><svg><use href="#bat" /></svg><svg><use href="#bat" /></svg><svg><use href="#bat" /></svg></span> <!-- Ukazuje tři netopýří symboly. -->
+<span class="payline-label">Krvavý měsíc <small>3 netopýři</small></span><strong>15×</strong> <!-- Zobrazuje vyšší výplatu za netopýry. -->
+</div> <!-- Uzavírá výplatu za netopýry. -->
+<div class="payline payline--horror payline--jackpot payline--demon"> <!-- Obal pro vzácný jackpot za tři stejné démonické symboly. -->
+<span class="pay-symbols"><svg><use href="#demon" /></svg><svg><use href="#demon" /></svg><svg><use href="#demon" /></svg></span> <!-- Opakuje ikonku démona třikrát, aby byla podmínka okamžitě jasná. -->
+<span class="payline-label">Démonův jackpot <small>3 stejní démoni</small></span><strong>100×</strong> <!-- Vysvětluje trojici i její stonásobnou výplatu. -->
+</div> <!-- Uzavírá démonický jackpot. -->
+<div class="payline payline--horror payline--jackpot"> <!-- Obal pro hororový jackpot sedmiček nebo smrtky. -->
+<span class="pay-symbols"><svg><use href="#seven" /></svg><svg><use href="#seven" /></svg><svg><use href="#seven" /></svg></span> <!-- Ukazuje sedmičky jako hlavní jackpotový symbol hororu. -->
+<span class="payline-label">Sedmičky / smrtka <small>Hororový jackpot</small></span><strong>50×</strong> <!-- Zobrazuje nejvyšší hororovou výplatu. -->
+</div> <!-- Uzavírá hororový jackpot. -->
+<div class="payline payline--pair payline--horror"> <!-- Obal pro dvojici shodných symbolů v hororu. -->
+<span class="pair-symbol" aria-hidden="true">✦ ✦</span> <!-- Označuje dvojici shodných znaků. -->
+<span class="payline-label">Dva stejné symboly</span><strong>2×</strong> <!-- Zobrazuje vyšší hororovou výplatu za dvojici. -->
+</div> <!-- Uzavírá hororovou výplatu za dvojici. -->
+<div class="payline payline--horror payline--curse"> <!-- Obal pro ztrátu způsobenou trojicí lebek. -->
+<span class="pay-symbols"><svg><use href="#skull" /></svg><svg><use href="#skull" /></svg><svg><use href="#skull" /></svg></span> <!-- Ukazuje lebky jako symbol kletby. -->
+<span class="payline-label">Kletba lebky <small>3 lebky</small></span><strong>−50%</strong> <!-- Ukazuje ztrátu poloviny zůstatku. -->
+</div> <!-- Uzavírá kletbu lebky. -->
+<div class="payline payline--horror payline--curse"> <!-- Obal pro ztrátu způsobenou trojicí očí. -->
+<span class="pay-symbols"><svg><use href="#eye" /></svg><svg><use href="#eye" /></svg><svg><use href="#eye" /></svg></span> <!-- Ukazuje oči jako symbol zlé kletby. -->
+<span class="payline-label">Zlé oko <small>3 prokletá oka</small></span><strong>−25%</strong> <!-- Ukazuje ztrátu čtvrtiny zůstatku. -->
+</div> <!-- Uzavírá kletbu zlého oka. -->
+<div class="payline payline--horror payline--curse"> <!-- Obal pro ztrátu ze zrcadlové kombinace. -->
+<span class="pay-symbols"><svg><use href="#eye" /></svg><svg><use href="#eye" /></svg><svg><use href="#skull" /></svg></span> <!-- Ukazuje dvě oči a lebku ve zrcadlové kletbě. -->
+<span class="payline-label">Zrcadlová kletba <small>2 oči + lebka</small></span><strong>−20%</strong> <!-- Ukazuje ztrátu pětiny zůstatku. -->
+</div> <!-- Uzavírá zrcadlovou kletbu. -->
+<div class="payline payline--horror payline--curse payline--death"> <!-- Obal pro smrtící kombinaci tří náhrobků. -->
+<span class="pay-symbols"><svg><use href="#tombstone" /></svg><svg><use href="#tombstone" /></svg><svg><use href="#tombstone" /></svg></span> <!-- Ukazuje náhrobky jako symbol konce hry. -->
+<span class="payline-label">Náhrobek smrti <small>3 náhrobky</small></span><strong>SMRT</strong> <!-- Označuje ztrátu všech kreditů a nutnost návratu kódem 911. -->
+</div> <!-- Uzavírá smrtící kombinaci. -->
+<p class="paytable-note paytable-note--classic">Násobek se počítá ze sázky a výplata se zaokrouhlí na celé LC.</p> <!-- Vysvětluje výpočet běžných výher. -->
+<p class="paytable-note paytable-note--horror">Riziko běžného kola: 20 % kletba, 4 % smrt. Po smrti tě vrátí kód 911.</p> <!-- Vysvětluje pravděpodobnosti a způsob záchrany. -->
+</article> <!-- Uzavírá element <article>. -->
+</section> <!-- Uzavírá element <section>. -->
+
+<footer class="footer"> <!-- Patička stránky. -->
+<a class="footer-brand" href="#">LUCKY<span>//LAB</span></a> <!-- Odkaz na jinou část stránky. -->
+<span>VEGAS AFTER DARK <i aria-hidden="true">·</i> VIRTUÁLNÍ EDICE</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<span class="footer-year">© 2026</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</footer> <!-- Uzavírá element <footer>. -->
+</main> <!-- Uzavírá element <main>. -->
+
+<div id="confetti-container" aria-hidden="true"></div> <!-- Vrstva pro padající konfety. -->
+
+<div id="horrorScare" class="horror-scare" aria-hidden="true"> <!-- Celoplošná vrstva pro krátký jumpscare při kletbě nebo smrti. -->
+<div class="horror-scare-face horror-scare-face--curse"><svg viewBox="0 0 100 100"><use href="#skull" /></svg></div> <!-- Při kletbě prudce vyskočí obří lebka. -->
+<div class="horror-scare-face horror-scare-face--death"><svg viewBox="0 0 100 100"><use href="#reaper" /></svg></div> <!-- Při smrti se přes obrazovku vynoří smrtka s kosou. -->
+<strong class="horror-scare-label horror-scare-label--curse">KLETBA!</strong> <!-- Krátký text doprovázející jumpscare kletby. -->
+<strong class="horror-scare-label horror-scare-label--death">SMRTKA SI TĚ NAŠLA</strong> <!-- Krátký text doprovázející smrtící jumpscare. -->
+</div> <!-- Uzavírá celoplošnou vrstvu jumpscare. -->
+
+<div id="winFx" class="win-fx" aria-hidden="true"> <!-- Průhledná vrstva pro výherní animaci. -->
+<div class="win-fx-rays"></div> <!-- Obal pro obsah nebo rozvržení. -->
+<div class="win-fx-demon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#demon" /></svg></div> <!-- Probudí obří tvář démona pouze při výhře tří démonů. -->
+<div class="win-fx-sigil">666</div> <!-- Temná pečeť se ukáže pouze při hororových jackpotových animacích. -->
+<div class="win-fx-center"> <!-- Obal pro obsah nebo rozvržení. -->
+<span class="win-fx-kicker" id="winFxKicker">ŠTĚSTÍ SE USMÁLO</span> <!-- Krátký textový nebo dekorativní prvek. -->
+<strong id="winFxTitle">VÝHRA!</strong> <!-- Zvýrazněný text nebo číselná hodnota. -->
+<span class="win-fx-amount" id="winFxAmount">VÝPLATA +250 LC</span> <!-- Krátký textový nebo dekorativní prvek. -->
+</div> <!-- Uzavírá element <div>. -->
+<div id="winFxCoins" class="win-fx-coins"></div> <!-- Vrstva pro padající mince nebo krystaly. -->
+</div> <!-- Uzavírá element <div>. -->
+
+<div id="resetOverlay" class="reset-overlay" hidden> <!-- Dialog pro potvrzení nové návštěvy. -->
+<section class="reset-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetDescription"> <!-- Související část obsahu. -->
+<div class="reset-mark" aria-hidden="true">↻</div> <!-- Obal pro obsah nebo rozvržení. -->
+<p class="reset-kicker">NOVÁ NÁVŠTĚVA</p> <!-- Odstavec s textem. -->
+<h2 id="resetTitle">Začít znovu?</h2> <!-- Nadpis sekce. -->
+<p id="resetDescription">Kredity, výhry a historii této návštěvy vynuluješ. Počet jackpotů i postup k bonusu zůstane uložený.</p> <!-- Vysvětlení, co reset smaže a co zachová. -->
+<div class="reset-actions"> <!-- Obal pro obsah nebo rozvržení. -->
+<button id="cancelReset" class="reset-cancel" type="button">NECHAT TAK</button> <!-- Ovládací tlačítko. -->
+<button id="confirmReset" class="reset-confirm" type="button">NOVÁ HRA <span aria-hidden="true">↗</span></button> <!-- Ovládací tlačítko. -->
+</div> <!-- Uzavírá element <div>. -->
+</section> <!-- Uzavírá element <section>. -->
+</div> <!-- Uzavírá element <div>. -->
+
+<script src="script.js"></script> <!-- Vytváří část struktury stránky. -->
+</body> <!-- Uzavírá element <body>. -->
+</html> <!-- Uzavírá element <html>. -->
